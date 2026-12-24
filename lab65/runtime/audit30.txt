@@ -1,0 +1,17 @@
+vA30 all 256 done. total wall,CPU,RSS MiB 102.471 101.43 259.6
+costs by block (wall seconds) [14.738, 23.145, 10.482, 47.29]
+240 426 294434 500924 10353.81
+247 47935 60877 815460 11110.31
+joint30 all 256 done. total wall,CPU,RSS MiB 111.001 109.58 270.1
+costs by block (wall seconds) [17.896, 24.759, 13.767, 45.257]
+240 426 264035 488484 9975.18
+247 47935 55250 787612 12671.31
+ratio all-in 6.4/prototype elapsed 0.9231
+ratio all-in 6.4/prototype cpu 0.9256
+ratio all-in 6.4/prototype peakKiB 0.9615
+ratio sum groups 6.4/prototype wall 0.9408
+ratio sum groups 6.4/prototype cpu 0.9431
+ratio sum groups 6.4/prototype workCPU 0.9472
+byJoint change by star Counter({'same': 256})
+jointNodes change by star Counter({'less': 195, 'same': 61})
+jointProbes change by star Counter({'less': 195, 'same': 61})

@@ -1,0 +1,163 @@
+Graphs by maximum triangles [(0, 1), (1, 1), (2, 14), (3, 259), (4, 3044), (5, 3656), (6, 801), (7, 65), (8, 6), (9, 1), (10, 1)]
+bipartite COMPLETE 20762354 visits 180132 labelled six-column prefixes, 0 open
+t0to2 COMPLETE 270193022 visits 836604 labelled six-column prefixes, 0 open, 4896.1 CPU seconds
+t3 COMPLETE 336532327 visits 836604 labelled six-column prefixes, 0 open, 6504.249 CPU seconds
+t4plus COMPLETE 653310366 visits 1211112 labelled six-column prefixes, 0 open, 10639.321 CPU seconds
+COMPLETE 7849 types, 1280798069 visits, 0 open
+SHA-256 OK
+form 0 common 1 tested 115 representatives 33 survived 23
+form 0 common 2 tested 2939 representatives 769 survived 347
+form 0 common 3 tested 12519 representatives 3201 survived 22
+form 1 common 1 tested 116 representatives 34 survived 30
+form 1 common 2 tested 2990 representatives 790 survived 530
+form 1 common 3 tested 12844 representatives 3294 survived 66
+confirmed 676 calls {3: 474414, 2: 114187649} sum of wall times {3: 0.44631708999999997, 2: 452.50476750000007}
+1013 results 48 sum 1421.9790999999996 maximum 85.622
+verified 50 pieces 48 remaining []
+totals Counter({'calls': 866727385, 'trials': 305396572, 'seconds': 4592.908559999998, 'opens': 0, 'empty': 0}) methods Counter({'norm2': 37, 'norm3': 7, 'klein': 4, 'pieces': 1})
+Counter({(4, 'check'): 644, (5, 'check'): 32, (4, 'commute'): 20, (5, 'commute'): 2})
+Saved reports and DFS inputs verified
+### four
+Verified 23 jobs 311251344 calls 9878.08 CPU seconds
+### five
+Verified 12 jobs
+### rectangle
+Temporary directory TMPDIR/tmp.S8Ollj2AeP
+all 24 catalogues verified, 165165 connected graph representatives
+tasks 170 graphs 165165 sec 327.83433000000025 connected 81842 pairs Counter({(3, 8): 372, (1, 10): 322, (10, 1): 16, (2, 9): 16})
+rows 1452 compatible 708 trials 82815 opens 0
+### long
+Temporary directory TMPDIR/tmp.4nwjYHwkAO
+all 34 catalogues verified, 41060 connected graph representatives
+Complete 1127 connected matchings checked 204988
+Counter({((1, 1), 3): 2160, ((2,), 4): 2088, ((1, 1), 4): 1044, ((2,), 1): 624, ((1, 1), 1): 620, ((1, 1), 0): 352, ((2,), 0): 320, ((2,), 5): 128, ((2,), 7): 26, ((1, 1), 6): 16, ((2,), 2): 16, ((1, 1), 2): 8})
+rows 14804 compatible 580 anchors 4320 calls 5408 trials 71516 balanced 0 opens 0
+### three
+Temporary directory TMPDIR/tmp.cEPeM2LXX5
+all 32 catalogues verified, 5786 connected graph representatives
+Complete 3191 connected matchings checked 746575
+((5, 5, 3), (3, 6, 1), (1, 1, 2)) 48
+((8, 11, 4), (1, 1, 2)) 390
+((8, 10, 4), (1, 2, 2)) 72
+((8, 9, 4), (1, 3, 2)) 16
+((8, 8, 4), (1, 4, 2)) 174
+((7, 8, 4), (2, 4, 2)) 288
+((7, 7, 4), (2, 5, 2)) 3240
+((7, 7, 3), (2, 5, 3)) 32
+((6, 9, 3), (3, 3, 3)) 3360
+((6, 7, 4), (3, 5, 2)) 960
+((6, 6, 5), (3, 6, 1)) 81792
+((6, 6, 4), (3, 6, 2)) 14112
+((3, 6, 3), (6, 6, 3)) 2580
+((5, 8, 3), (4, 4, 3)) 7104
+((5, 5, 4), (4, 7, 2)) 28800
+((4, 7, 3), (5, 5, 3)) 1880
+tot 144848
+20000 1432 0 0
+40000 1432 0 0
+60000 1432 0 0
+80000 1432 0 0
+100000 1432 0 0
+120000 1432 0 0
+140000 1432 0 0
+160000 1432 0 0
+180000 1432 0 0
+200000 1672 0 0
+220000 1752 0 0
+240000 1752 0 0
+260000 1752 0 0
+280000 1752 0 0
+rows 289792 compatible 1752 anchors 70208 calls 497936 trials 333270 balanced 0 opens 0
+### nonEA
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 1 vis 17 survivors 4
+4 count 5 vis 176 survivors 3
+5 count 8 vis 901 survivors 41
+6 count 23 vis 6897 survivors 142
+7 count 60 vis 57296 survivors 283
+8 count 159 vis 438843 survivors 1045
+9 count 374 vis 3505118 survivors 2623
+6 2 tXtttX XTxxT XttxTT tXttXTx | 0:6 3:1 4:12 7:3 8:0 10:2
+3 4 0 0
+4 3 0 0
+5 41 0 0
+6 142 0 1
+7 283 0 0
+8 1045 0 0
+9 2623 0 0
+1 count 1 vis 1 survivors 1
+2 count 2 vis 14 survivors 7
+3 count 2 vis 66 survivors 24
+4 count 8 vis 973 survivors 263
+5 count 20 vis 8274 survivors 1307
+6 count 48 vis 68833 survivors 7632
+7 count 109 vis 590753 survivors 37209
+got 177
+14307 triples, 1567 passed
+1 26
+2 26
+3 26
+4 26
+10 30
+16 30
+19 30
+20 30
+35 10
+36 16
+37 30
+38 24
+39 22
+40 30
+41 24
+42 24
+43 24
+64 30
+85 30
+91 30
+92 30
+93 24
+94 22
+95 22
+96 22
+97 24
+98 24
+99 24
+100 30
+101 30
+102 30
+103 30
+104 30
+105 30
+1567 34 93748 317 890 35248 0
+308d3d1038525538fbdc028df8b15645addb715d144c2c900cd5f87a5f7e8494  two
+2fcad567711dae52498bcfadac97137d7a351e893a4feb4496f4fb4916e5de60  four
+44b9c9226f3e70ac80f74f96531b8f3fb45d7a981a7776b7a3c532b508a0985f  triples
+8bb3b45bf54cf9be1f4d84a2f6130cc8612e1ad36e42101f1cc7d79873e5a0b1  colors
+### six
+2 589469
+3 11840274
+4 18410613
+5 3355838
+6 1868525
+7 107377
+### center
+mode 3 stars 3919104 enough 3918984 passed 953
+stats 0,0,0,0,0,0,0,0,0,0,0,0,477,476,0,0,0,0,0,0,
+477 0 0 0 0 0 0 0 0 0 0 0 0 
+12 0 0 0 0 0 0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 0 0 0 0 0 0 
+mode 1 stars 9565938 enough 9565936 passed 61674
+stats 0,0,0,0,0,0,0,0,0,0,48,2573,11144,55106,9425,0,0,0,0,0,
+7640 513 6 0 0 0 0 0 0 0 0 0 0 
+11 14 6 0 0 0 0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 0 0 0 0 0 0 
+OK
+### adjacent
+1 2 3 6885071 38571 2685947 0 0 19.5457
+2 2 3 12011470 76858 5038492 0 0 31.3991
+11 2 3 8137074 6535 2189819 0 0 17.6242
+4 2 3 8328529 54682 2660840 0 0 26.3482
+elapsed 13 2 3 5328673 8727 1631156 0 0 13.2378
+108.171
+ALL_DONE

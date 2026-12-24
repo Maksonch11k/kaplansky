@@ -1,0 +1,31 @@
+all inverses, 200000 word pairs, and collision fixture passed
+checked 200000 rank-two pairs
+8000 exact orbit keys and isomorphic presentations verified
+checked 33000 free-group snapshots, 10310 after elimination, 368 residual relations
+grade completions=430
+rank2 cyclic words=265740 direct=2272 extra=2064
+rank2 sign direct=96 extra=32
+rank and support tests passed
+1098 left shifts in different alphabets verified
+Feasible 5302, contradictions 5302, direct 7696, same new column 108243, calls 3316931
+Free images 2000
+Labels good 84408, excluded 2982, ordered entries 14615838
+Packing tests 16504, witnessed 6683, rejected 2068, direct 21166, shared 14289
+Whitehead cuts 768000, bridges 12892, Nielsen reductions 7953
+group charts 48000, primitive words 612
+odd capacities and 30000 stabilizer checks OK
+monotone availability 5594 edges, 12666333 checks
+realizable prefixes 90095, verified links 2928213, rollbacks 7200, torsion and growth OK
+29 raw equations, snapshot letters 12248 -> 236
+78820 star score comparisons, 35137 strict improvements
+Polynomial, signed conjugation and six bases OK
+Enriched rank 2 passed 4000 random systems and length boundaries
+Rank 2: 3263 proved and 737 unresolved, reference passed
+Enriched rank 3 passed 4000 random systems and length boundaries
+Rank 3: 1693 proved and 2307 unresolved, reference passed
+Rotated cosets 5000 comparisons, 10000 rank-three cache checks OK
+Tail cosets 3670 positive, 1330 unresolved, 10000 cache checks OK
+Feasible trials 5452, contradictions 761, direct 2815, same new column 48811, calls 579194
+Nogoods: brute embeddings 1601 yes / 1399 no, scope, minimization, rollback, subset OK
+Archive replay: 349129 portable / 34142 scoped, forged wildcard rejected
+20000 packed and plain subset comparisons, rotations, ranks, credits OK

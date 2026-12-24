@@ -1,0 +1,333 @@
+{
+  "version": "7.2.1",
+  "backend": "native",
+  "node": "v24.12.0",
+  "platform": "linux",
+  "limit": 60000,
+  "intervals": [
+    {
+      "id": 16,
+      "key": "553-22222",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 1656.36
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.16
+      }
+    },
+    {
+      "id": 18,
+      "key": "544-11125",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 367.27
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.07
+      }
+    },
+    {
+      "id": 20,
+      "key": "544-11224",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 807.97
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.08
+      }
+    },
+    {
+      "id": 21,
+      "key": "544-11233",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 1238.21
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.07
+      }
+    },
+    {
+      "id": 22,
+      "key": "544-12223",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 2374.97
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.14
+      }
+    },
+    {
+      "id": 26,
+      "key": "642-1135",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 2066.53
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 112.77
+      }
+    },
+    {
+      "id": 27,
+      "key": "642-1144",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 1039.41
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 19.32
+      }
+    },
+    {
+      "id": 28,
+      "key": "642-1225",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 788.03
+      },
+      "current": {
+        "tests": 22450,
+        "done": true,
+        "open": 0,
+        "ms": 407.77
+      }
+    },
+    {
+      "id": 34,
+      "key": "633-1126",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 399.12
+      },
+      "current": {
+        "tests": 25749,
+        "done": true,
+        "open": 0,
+        "ms": 221.48
+      }
+    },
+    {
+      "id": 35,
+      "key": "633-1135",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 456.49
+      },
+      "current": {
+        "tests": 18105,
+        "done": true,
+        "open": 0,
+        "ms": 144.15
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "n": 3,
+      "m": 40,
+      "oldMatrix": {
+        "ms": 40.65,
+        "steps": 4096,
+        "depth": 58,
+        "probes": 4018,
+        "done": false
+      },
+      "online": {
+        "ms": 32.95,
+        "steps": 4096,
+        "depth": 60,
+        "probes": 2355,
+        "done": false
+      }
+    },
+    {
+      "n": 6,
+      "m": 10,
+      "oldMatrix": {
+        "ms": 27.35,
+        "steps": 4096,
+        "depth": 15,
+        "probes": 4073,
+        "done": false
+      },
+      "online": {
+        "ms": 1.61,
+        "steps": 5,
+        "depth": 4,
+        "probes": 12,
+        "done": true
+      }
+    },
+    {
+      "n": 9,
+      "m": 16,
+      "oldMatrix": {
+        "ms": 162.84,
+        "steps": 4096,
+        "depth": 44,
+        "probes": 4055,
+        "done": false
+      },
+      "online": {
+        "ms": 57.61,
+        "steps": 4096,
+        "depth": 21,
+        "probes": 3518,
+        "done": false
+      }
+    },
+    {
+      "n": 10,
+      "m": 10,
+      "oldMatrix": {
+        "ms": 256.95,
+        "steps": 4096,
+        "depth": 36,
+        "probes": 4065,
+        "done": false
+      },
+      "online": {
+        "ms": 0.41,
+        "steps": 9,
+        "depth": 8,
+        "probes": 40,
+        "done": true
+      }
+    },
+    {
+      "n": 10,
+      "m": 12,
+      "oldMatrix": {
+        "ms": 29.88,
+        "steps": 4096,
+        "depth": 19,
+        "probes": 4061,
+        "done": false
+      },
+      "online": {
+        "ms": 83.14,
+        "steps": 4096,
+        "depth": 19,
+        "probes": 3585,
+        "done": false
+      }
+    },
+    {
+      "n": 12,
+      "m": 12,
+      "oldMatrix": {
+        "ms": 430.62,
+        "steps": 4096,
+        "depth": 47,
+        "probes": 4057,
+        "done": false
+      },
+      "online": {
+        "ms": 157.74,
+        "steps": 4096,
+        "depth": 22,
+        "probes": 3703,
+        "done": false
+      }
+    },
+    {
+      "n": 17,
+      "m": 22,
+      "oldMatrix": {
+        "ms": 35.46,
+        "steps": 4096,
+        "depth": 33,
+        "probes": 4027,
+        "done": false
+      },
+      "online": {
+        "ms": 137.28,
+        "steps": 4096,
+        "depth": 22,
+        "probes": 3807,
+        "done": false
+      }
+    },
+    {
+      "n": 40,
+      "m": 40,
+      "oldMatrix": {
+        "ms": 6.16,
+        "steps": 512,
+        "depth": 360,
+        "probes": 361,
+        "done": false
+      },
+      "online": {
+        "ms": 3.02,
+        "steps": 512,
+        "depth": 82,
+        "probes": 309,
+        "done": false
+      }
+    },
+    {
+      "n": 1000,
+      "m": 1000,
+      "oldMatrix": {
+        "ms": 109.97,
+        "steps": 512,
+        "depth": 0,
+        "probes": 0,
+        "done": false
+      },
+      "online": {
+        "ms": 27.78,
+        "steps": 512,
+        "depth": 1127,
+        "probes": 1252,
+        "done": false
+      }
+    }
+  ]
+}

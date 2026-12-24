@@ -1,0 +1,4 @@
+three vertices, possible weight distributions 4
+classes 3 profiles 44 final 0 Counter() survivors 0
+classes 4 profiles 9292 final 16 Counter({'cube': 14, 'odd power': 2}) survivors 0
+classes 5 profiles 43 final 0 Counter() survivors 0

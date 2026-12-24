@@ -1,0 +1,213 @@
+--- a/native/addon.cpp
++++ b/native/addon.cpp
+@@ -5,6 +5,7 @@
+ #include "filters.hpp"
+ #include "nogoods.hpp"
+ #include "lemmas.hpp"
++#include "families65.hpp"
+ #include <chrono>
+ #include <string>
+ #include <unordered_map>
+@@ -112,6 +113,8 @@
+     Lesson lesson;
+     kap::Charts charts;
+     kap::EquationCache equations,eq3;
++    int projectionBudget=kap::Families65::configured();
++    uint64_t projectionStats[6]{};
+     std::unique_ptr<kap::TailCosets> tailCosets;
+     std::unique_ptr<kap::TrialTable<2,7680>> pairTrial;
+     std::unique_ptr<kap::TrialTable<3,3072>> tripleTrial;
+@@ -617,11 +620,21 @@
+     try{return number(env,static_cast<Context*>(opaque)->reprove(buf.data,buf.size));}
+     catch(...){return number(env,-1);}
+ }
++Value project65(Env env,Info info){
++    Value arg; size_t argc=1; Buffer dst;void* ptr=nullptr;
++    if(napi_get_cb_info(env,info,&argc,&arg,nullptr,&ptr)||argc!=1||
++       !dst.read(env,arg)||dst.size<6)return number(env,-1);
++    auto& ctx=*static_cast<Context*>(ptr);
++    for(int i=0;i<6;++i)dst.data[i]=int(ctx.projectionStats[i]&0x7fffffffu);
++    return number(env,ctx.projectionBudget);
++}
+ Value reset(Env env,Info info) {
+     void* context=nullptr;
+     if(napi_get_cb_info(env,info,nullptr,nullptr,nullptr,&context)) return number(env,-1);
+     auto& e=*static_cast<Context*>(context);
+     if(e.walking)return number(env,-1);
++    e.projectionBudget=kap::Families65::configured();
++    std::fill_n(e.projectionStats,6,0);
+     e.deferRules=false;e.hints.clear();e.pairHints.clear();e.reductionShapes.clear();e.bans={};e.lemmas={};e.lesson.clear();
+     e.figureMemo.clear(); e.small.clear(); e.large.clear(); e.cubicSolved=0; e.orbits={};e.pre={};e.equations={};e.eq3={};
+     return number(env,0);
+@@ -673,6 +686,8 @@
+        napi_set_named_property(env,exports,"archive",fn) ||
+        napi_create_function(env,"rule",4,rule,ctx,&fn) ||
+        napi_set_named_property(env,exports,"rule",fn) ||
++       napi_create_function(env,"project65",9,project65,ctx,&fn) ||
++       napi_set_named_property(env,exports,"project65",fn) ||
+        napi_create_function(env,"reset",5,reset,ctx,&fn) ||
+        napi_set_named_property(env,exports,"reset",fn) ||
+        napi_create_function(env,"certificate",11,certificate,ctx,&fn) ||
+--- a/native/walk.hpp
++++ b/native/walk.hpp
+@@ -3,6 +3,7 @@
+ // not rounded fractions. The reference JS engine uses the identical DFS.
+ #include "conditional_pairs64.hpp"
+ class Walk {
++    kap::Families65 families;
+     struct Frame {
+         int u,p,at,active,first,next=0,end=0;
+         std::vector<uint16_t> choices,known;
+@@ -138,6 +139,11 @@
+     bool trial(const kap::Engine::Basis &basis,kap::Word w,const kap::EquationCache::Key* cached){
+         const int from=basis.n+basis.k;
+         const int count=int(basis.words.size())-from;
++        if(families.budget&&basis.r==3&&learning()&&families.reject(basis,w,cached,ctx.charts)){
++            // Count only trials the existing lemma gate would have run.
++            if(enhanced()&&n*m-2*depth>=16&&count>=3&&!learned(basis,w,cached))++families.directSaved;
++            return true;
++        }
+         if(!enhanced()||n*m-2*depth<16||count<basis.r||count>7||
+            (basis.r!=2&&basis.r!=3)||w.n<2||w.n>64)return probe(basis,w,cached);
+         auto rel=basis.words.data()+from;
+@@ -1128,6 +1134,7 @@
+             out.push_back(byJoint);out.push_back(jointNodes);
+             out.push_back(jointProbes);out.push_back(jointStopped);
+         }
++        if(families.budget)families.report(ctx.projectionStats);
+         return done;
+     }
+ public:
+@@ -1135,6 +1142,7 @@
+      :ctx(c),engine(*c.runner),n(conf[0]),m(conf[1]),budget(conf[2]),flags(conf[3]),cap(conf[4]),
+       host(h),state(n,m),filters(n,m,true,root.data(),0,&ctx.filters),
+       edges(n*m*2),stack(n*m/2+1-n),stop(conf.begin()+7+conf[5],conf.end()){
++        families.budget=ctx.projectionBudget;
+         tail.reuse=learning();
+         tail.distinct=enhanced();
+         state.triangleProof=useTriangle();
+--- /dev/null
++++ b/native/families65.hpp
+@@ -0,0 +1,122 @@
++#pragma once
++#include "tail.hpp"
++namespace kap {
++// At the rank-three Tail entry the marked generators generate the row
++// subgroup. A relator z^e S=1 with e=+-1 and z absent from S leaves two
++// generators of the same (noncyclic) subgroup. Contradictions in Charts
++// lift back to the defining relator and the one or two projected premises.
++struct Families65 {
++    using U=uint64_t;
++    using Key=EquationCache::Key;
++    struct Core { U a,b,c; };
++    static constexpr int slots=4096;
++    std::unique_ptr<Core[]> bank;
++    int budget=0,checks=0,projected=0,proved=0,learned=0,reused=0;
++    int directSaved=0;
++    static int configured(){
++        const char* s=std::getenv("KAP_PROJECT65");
++        int limit=0;
++        if(!s)return 0;
++        for(;*s;++s){
++            if(*s<'0'||*s>'9')return 0;
++            limit=10*limit+(*s-'0');
++            if(limit>1000000)return 0;
++        }
++        return limit==1?65536:limit;
++    }
++    void report(uint64_t* out)const {
++        out[0]+=checks;out[1]+=projected;out[2]+=proved;
++        out[3]+=learned;out[4]+=reused;out[5]+=directSaved;
++    }
++    static int bin(Key k){return EquationCache::index(k)&(slots-1);}
++    bool has(Key k)const {
++        const auto& e=bank[bin(k)];
++        return e.a==k.a&&e.b==k.b&&e.c==k.c;
++    }
++    bool covered(Key k)const {
++        U v[]={k.a,k.b,k.c,k.d,k.e,k.f};
++        int n=k.f?6:k.e?5:k.d?4:k.c?3:2;
++        for(int i=0;i<n;++i)for(int j=i+1;j<n;++j){
++            if(has({v[i],v[j]}))return true;
++            for(int t=j+1;t<n;++t)if(has({v[i],v[j],v[t]}))return true;
++        }
++        return false;
++    }
++    static int unique(Word v){
++        unsigned seen=0,twice=0;
++        for(int x:v){
++            unsigned bit=1u<<std::abs(x);
++            twice|=seen&bit;seen|=bit;
++        }
++        unsigned lone=seen&~twice;
++        return lone?__builtin_ctz(lone):0;
++    }
++    struct Definition {
++        int image[20],z,len;
++        int rename(int t)const {return t>z?t-1:t< -z?t+1:t;}
++        // Read cyclically from the single z. z=S^(-e).
++        Definition(Word v,int letter):z(letter),len(v.n-1){
++            int at=0;while(std::abs(v[at])!=z)++at;
++            for(int i=0;i<len;i++){
++                int offset=v[at]>0?at+len-i:at+1+i;
++                image[i]=rename(v[at]>0?-v[offset%v.n]:v[offset%v.n]);
++            }
++        }
++        Word apply(Word v,int32_t (&dst)[400])const {
++            int m=0;
++            auto emit=[&](int x){
++                if(m&&dst[m-1]==-x)--m;else dst[m++]=x;
++            };
++            for(int t:v){
++                if(t==z){for(int i=0;i<len;++i)emit(image[i]);}
++                else if(t==-z){for(int i=len;i;--i)emit(-image[i-1]);}
++                else emit(rename(t));
++            }
++            return Engine::root({dst,m});
++        }
++    };
++    bool reject(const Engine::Basis& base,Word extra,const Key* cached,Charts& charts){
++        if(!cached||base.r!=3||checks>=budget)return false;
++        int from=base.n+base.k,count=int(base.words.size())-from;
++        if(count<2||count>5)return false;
++        ++checks;
++        if(bank&&covered(*cached)){++reused;return true;}
++        Word w[6];std::copy_n(base.words.data()+from,count,w);w[count]=extra;
++        int pivot=-1,letter=0;
++        for(int j=count;j>=0;--j){
++            if(w[j].n<2||w[j].n>20)return false;
++            if(pivot>=0&&w[j].n>=w[pivot].n)continue;
++            if(int x=unique(w[j])){pivot=j;letter=x;}
++        }
++        if(pivot<0)return false;
++        ++projected;
++        Definition def(w[pivot],letter);
++        auto learn=[&](int j,int i=-1){
++            ++proved;
++            if(count>(i<0?1:2)){
++                Key k{};
++                if(EquationCache::extend(k,w[pivot],3)&&EquationCache::extend(k,w[j],3)
++                   &&(i<0||EquationCache::extend(k,w[i],3))){
++                    if(!bank)bank=std::make_unique<Core[]>(slots);
++                    bank[bin(k)]={k.a,k.b,k.c};++learned;
++                }
++            }
++            return true;
++        };
++        Charts::Label labels[5];int n=0,orig[5];
++        for(int j=0;j<=count;++j)if(j!=pivot){
++            int32_t dst[400]; // At most 20*19 letters before cancellation.
++            auto u=def.apply(w[j],dst);
++            if(!u.n||u.n>31)continue;
++            if(u.n<=4)return learn(j);
++            int d=Coverage::label(u);
++            if(!d)return learn(j);
++            auto a=charts.lookup(u,d);
++            for(int x:a.id)if(!x)return learn(j);
++            for(int i=0;i<n;++i)if(!Charts::possible(a,labels[i]))return learn(j,orig[i]);
++            orig[n]=j;labels[n++]=a;
++        }
++        return false;
++    }
++};
++}

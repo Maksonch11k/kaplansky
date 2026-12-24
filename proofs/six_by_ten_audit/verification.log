@@ -1,0 +1,148 @@
+Evidence OK: 784 roots, 13828 slots, 18303664547 probes, no pending cases. 4 fault tests passed.
+Running graph_check.exe roots.txt
+5-core representatives (before caps)=2460 D5 frame checks=336
+E=8 U4=5 legal5=2 checked5=2 graph_leaves=37 hits6..10=0,0,0,0,0, candidates6..10=15,85,409,406,37,
+E=8 U4=6 legal5=58 checked5=58 graph_leaves=0 hits6..10=6,0,5,78,4, candidates6..10=22,91,294,5122,4,
+E=10 U4=9 legal5=271 checked5=31 graph_leaves=0 hits6..10=0,0,0,0,0, candidates6..10=496,3261,17938,62398,1352,
+E=11 U4=9 legal5=247 checked5=0 graph_leaves=0 hits6..10=0,0,0,0,0, candidates6..10=0,0,0,0,0,
+E=12 U4=9 legal5=170 checked5=0 graph_leaves=0 hits6..10=0,0,0,0,0, candidates6..10=0,0,0,0,0,
+E=9 U4=6 legal5=23 checked5=23 graph_leaves=0 hits6..10=80,937,16591,254556,10436, candidates6..10=362,2509,60126,842278,10436,
+E=9 U4=7 legal5=158 checked5=158 graph_leaves=0 hits6..10=296,195,5027,94628,75312, candidates6..10=561,7318,125595,1173797,75312,
+GRAPH COVER OK
+Detected missing E=12 graph in a deliberately incomplete plan.
+Running cycle_space.exe
+length=7 degree_and_cycle_caps=156114 all_caps=252 deficient=0
+length=8 degree_and_cycle_caps=96 all_caps=0 deficient=0
+length=9 degree_and_cycle_caps=0 all_caps=0 deficient=0
+length=10 degree_and_cycle_caps=0 all_caps=0 deficient=0
+CYCLE SPACE OK
+Running python.exe -I -B C:\Users\mtano\AppData\Local\Temp\kap6-plan\f5-independent\quotients.py
+0 1
+00 6
+01 6
+000 12
+001 1
+0000 24
+0001 2
+0011 18
+0101 24
+00000 60
+00001 3
+00011 1
+00101 1
+000001 2
+000011 6
+000101 2
+000111 48
+001001 48
+001011 42
+0000001 1
+0000011 3
+0000101 12
+0000111 1
+0001001 3
+0001011 1
+0010011 1
+0010101 1
+00000001 6
+00000011 6
+00000101 2
+00000111 2
+00001001 6
+00001011 2
+00001111 144
+00010001 120
+00010011 2
+00010101 6
+00010111 42
+00011011 54
+00100101 2
+00101011 78
+00101101 144
+00110011 576
+000000001 1
+000000011 1
+000000101 1
+000000111 12
+000001001 1
+000001011 3
+000001111 1
+000010001 1
+000010011 3
+000010101 3
+000010111 1
+000011011 1
+000100011 12
+000100101 3
+000100111 1
+000101011 1
+000101101 1
+000110011 1
+001001001 1440
+001001011 1
+001010011 1
+001010101 1
+1022 words, 65 finite upper bounds, 2 manual cases, 4 exceptions
+Running cuts.exe 3
+k=3 labeled=6 canonical=2
+k=3 graph=2 probes=7155 leaves=3 residual=0
+Running cuts.exe 4
+k=4 labeled=150 canonical=12
+k=4 graph=5 probes=177730 leaves=8 residual=0
+k=4 graph=10 probes=625901 leaves=40 residual=6
+k=4 graph=12 probes=1032198 leaves=119 residual=6
+Running cuts.exe 5
+k=5 labeled=7960 canonical=87
+k=5 graph=5 probes=21572 leaves=4 residual=4
+k=5 graph=10 probes=82275 leaves=4 residual=4
+k=5 graph=15 probes=334446 leaves=7 residual=4
+k=5 graph=20 probes=677711 leaves=7 residual=4
+k=5 graph=25 probes=944713 leaves=10 residual=4
+k=5 graph=30 probes=1342269 leaves=10 residual=4
+k=5 graph=35 probes=1840653 leaves=17 residual=4
+k=5 graph=40 probes=3115153 leaves=36 residual=4
+k=5 graph=45 probes=3948894 leaves=42 residual=4
+k=5 graph=50 probes=4390479 leaves=42 residual=4
+k=5 graph=55 probes=5055909 leaves=45 residual=4
+k=5 graph=60 probes=6610251 leaves=58 residual=4
+k=5 graph=65 probes=8610266 leaves=63 residual=4
+k=5 graph=70 probes=14292120 leaves=248 residual=4
+k=5 graph=75 probes=15114226 leaves=586 residual=4
+k=5 graph=80 probes=16871845 leaves=866 residual=4
+k=5 graph=85 probes=19616830 leaves=1510 residual=4
+k=5 graph=87 probes=30674712 leaves=10270 residual=4
+Running join_check.exe
+k=3 checked=0 remaining=0
+k=4 checked=6 remaining=0
+k=5 checked=4 remaining=4
+14 edges extensions=16 undecided=0
+half_pairs=10 permutations=7200 passed=40 legal_joins=460 unresolved=0
+DENSE CUTS OK
+Running finish26.exe cases26.txt
+prefixes=80 refuted_before_completion=7 total=8400 illegal=7502 periodic=0 equations=880 overlap=0 factor=0 cosets=5 alternative_presentations=13 unresolved=0
+TERMINALS OK
+Running extensions.exe roots.txt
+roots=50 graphs=227346
+roots=100 graphs=419255
+roots=150 graphs=690689
+roots=200 graphs=991227
+roots=250 graphs=1211671
+roots=300 graphs=1367818
+roots=350 graphs=1725378
+roots=400 graphs=2332947
+roots=450 graphs=2853943
+roots=500 graphs=3507817
+roots=550 graphs=4030123
+roots=600 graphs=4485396
+roots=650 graphs=4918051
+roots=700 graphs=5285146
+roots=750 graphs=5614011
+E=8 leaves=743
+E=9 leaves=445566
+E=10 leaves=2555487
+E=11 leaves=2467441
+E=12 leaves=374626
+roots=784 expanded=7799406 leaves=5843863 dead=43020296
+ALL GRAPH EXTENSIONS OK
+PASS. Dense enumeration and graph comparison: True Regenerated six shard traces: False
+This does not certify every intermediate group rejection in the full 18.3 billion probe run.

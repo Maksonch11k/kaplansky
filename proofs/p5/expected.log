@@ -1,0 +1,103 @@
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 1 vis 14 survivors 3
+4 count 0 vis 0 survivors 0
+5 count 10 vis 6051 survivors 6
+6 count 0 vis 0 survivors 0
+7 count 67 vis 742931 survivors 42
+8 count 0 vis 0 survivors 0
+9 count 339 vis 113631061 survivors 61
+3 3 0 0
+5 6 0 0
+7 42 0 0
+9 61 0 0
+1 count 0 vis 0 survivors 0
+2 count 1 vis 35 survivors 2
+3 count 0 vis 0 survivors 0
+4 count 7 vis 2458 survivors 25
+5 count 0 vis 0 survivors 0
+6 count 42 vis 264860 survivors 176
+7 count 0 vis 0 survivors 0
+8 count 226 vis 42897515 survivors 696
+2 2 0 0
+4 25 0 0
+6 176 0 0
+8 696 0 1
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 3 vis 584 survivors 24
+4 count 0 vis 0 survivors 0
+5 count 20 vis 64866 survivors 355
+6 count 0 vis 0 survivors 0
+7 count 118 vis 9263368 survivors 2826
+3 24 0 0
+5 355 0 2
+7 2826 0 0
+1 count 0 vis 0 survivors 0
+2 count 2 vis 94 survivors 17
+3 count 0 vis 0 survivors 0
+4 count 9 vis 15417 survivors 608
+5 count 0 vis 0 survivors 0
+6 count 57 vis 2042410 survivors 8436
+2 17 0 1
+4 608 0 14
+6 8436 0 15
+1 count 1 vis 1 survivors 1
+2 count 0 vis 0 survivors 0
+3 count 4 vis 2199 survivors 221
+4 count 0 vis 0 survivors 0
+5 count 24 vis 369201 survivors 7531
+1 1 0 1
+3 221 0 25
+5 7531 0 46
+1 count 0 vis 0 survivors 0
+2 count 1 vis 75 survivors 38
+2 38 0 18
+8 2 XTXtttxT XttX txTxTX TTxx XttX xTxtXT xxTT | 0:14 1:8 3:11 6:1 7:15 9:3 12:0 13:7 14:2
+5 3 xttXTT xtxT | 0:4 2:6 7:3
+5 3 XttX xttXTT | 0:6 2:8 4:0
+got 122
+1646 triples, 74 passed
+1 22
+2 24
+3 8
+4 14
+5 22
+6 24
+7 24
+8 24
+9 8
+10 8
+11 8
+12 8
+13 24
+14 14
+15 14
+16 14
+17 8
+18 8
+19 8
+20 24
+21 24
+22 24
+23 22
+24 22
+25 22
+26 22
+27 22
+28 22
+74 28 5633 124 488 20480 0
+fe89ce1941a39f909c24c77a4401fc60d68ae2f045db95bb82805a1ec6fc55b5  s1
+da6e2cf1bc12fc2980840b2e92b66d731ae6c69b8062df053bb97dab1f7c2aef  s2
+996d2be91cb34304bced5c334cc3ddb2de42d8191afdbdc65ea47cac6a082832  s3
+3e64ae139fb599d122692c1f7f00580832234bc902c732550dc4328a020778a3  s4
+a7998a453b7525723ce8074442bd5c289fea2b207d2749a8d274883e0dad55a8  s5
+b5c18bcff348b2797faaf2dccb6c8726f3aafefce8766bcfd2a61a3ac47fd1d3  s6
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  r1
+b5661bb983e35207f86a4699e55b017b96c8f2ea3126bfc05c7e4ccae1bf46a2  r2
+67f8bf231c9a256e61cb0820a218cd8438e3790fd742a81971c3396ce37acfe4  r3
+b4b6e58124b3594aeb78362929bd5297a1813b3f1c08c762f183980d10837e8f  r4
+2c934b0a37e29519884342ffcfd3ad182d07279e9bd9b017bbbaa443dc29f8a9  r5
+fddee0daebddf7a3a7567415754951cc52f28c805832d960a5fe3dfc1c8d5807  r6
+3c0c4135d7e5dad66391fef83b2c0af4c1b77d5bd3a80fa68da4df637b73cc02  joint
+f58f53ecee44ab12e8a9ae8725da95b569a6481406ae4919f99e0e1538c14c4a  colors

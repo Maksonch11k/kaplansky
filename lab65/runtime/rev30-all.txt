@@ -1,0 +1,15 @@
+rev30-A.log prefix 256 wall 96.129s cpu 95.178s startup 0.923s save 0.712s
+unfinished 0 []
+size   stars calls joint stopped    nodes    probes    work+save(ms)
+6        64    64    27       0  2836619    970943      35533
+7        64    64    40       0  1664194    862785      22070
+8       128   128   128       0  1156459   2904699      37536
+all     256   256   195       0  5657272   4738427      95139
+rev30-joint.log prefix 256 wall 77.819s cpu 76.878s startup 0.926s save 0.945s
+mining starts, calls, eligible, hits, earlier star, transformed, transformed earlier, closures filled, cuts 195 4556832 1209523 154424 53178 90095 44052 65421 318589
+unfinished 0 []
+size   stars calls joint stopped    nodes    probes    work+save(ms)
+6        64    64    27       0  1993272    925748      25330
+7        64    64    40       0  1290503    827729      20195
+8       128   128   128       0   973749   2803355      31305
+all     256   256   195       0  4257524   4556832      76829

@@ -1,0 +1,12 @@
+{"version":"6.2.1","round":0,"stage":"revisit-1","count":4096,"ms":1139.1170430000002,"ok":0,"sha":"bf025f9bd00d75e8a9ad191ff8162ab91768a3a4885172ae0c2f3c32b59d7cf9"}
+{"version":"6.2.1","round":0,"stage":"revisit-4096","count":4224,"ms":1592.4322519999987,"ok":130,"sha":"00f0d04b5d39eed6be556f7b2bf28d66ab8cfafca24f768566453306c55d1175"}
+{"version":"6.2.1","round":0,"stage":"minimize","count":4096,"ms":241.21030299999984,"ok":4096,"sha":"8fb9d8d4d88d91ee967ef109a9dd4203d9874b30f9b8242094b8ec594517851f"}
+{"version":"6.2.1","round":0,"stage":"systems","count":4096,"ms":4569.093487000002,"ok":4096,"sha":"9e8fe6ac6740da8c7bb1e9ac48d2f3b8162bd2801794b4a830ddbce0bbede010","deleted":3324}
+{"version":"6.2.1","round":0,"stage":"systems-warm","count":4096,"ms":4789.239479,"ok":4096,"sha":"9e8fe6ac6740da8c7bb1e9ac48d2f3b8162bd2801794b4a830ddbce0bbede010","deleted":3324}
+{"version":"6.2.1","round":0,"stage":"refresh","count":15,"ms":2103.3301519999986,"ok":15,"sha":"18333885c4e0c2a6931f6dc8c546033103559cd3eada766fc1d2a63b56352690"}
+{"version":"6.3.0","round":0,"stage":"revisit-1","count":4096,"ms":46.66654600000038,"ok":0,"sha":"bf025f9bd00d75e8a9ad191ff8162ab91768a3a4885172ae0c2f3c32b59d7cf9"}
+{"version":"6.3.0","round":0,"stage":"revisit-4096","count":4224,"ms":163.28116500000033,"ok":130,"sha":"00f0d04b5d39eed6be556f7b2bf28d66ab8cfafca24f768566453306c55d1175"}
+{"version":"6.3.0","round":0,"stage":"minimize","count":4096,"ms":129.60955500000273,"ok":4096,"sha":"8fb9d8d4d88d91ee967ef109a9dd4203d9874b30f9b8242094b8ec594517851f"}
+{"version":"6.3.0","round":0,"stage":"systems","count":4096,"ms":2833.0895299999975,"ok":4096,"sha":"9e8fe6ac6740da8c7bb1e9ac48d2f3b8162bd2801794b4a830ddbce0bbede010","deleted":3324}
+{"version":"6.3.0","round":0,"stage":"systems-warm","count":4096,"ms":157.79912799999875,"ok":4096,"sha":"9e8fe6ac6740da8c7bb1e9ac48d2f3b8162bd2801794b4a830ddbce0bbede010","deleted":3324}
+{"version":"6.3.0","round":0,"stage":"refresh","count":15,"ms":26.321226000000024,"ok":15,"sha":"18333885c4e0c2a6931f6dc8c546033103559cd3eada766fc1d2a63b56352690"}

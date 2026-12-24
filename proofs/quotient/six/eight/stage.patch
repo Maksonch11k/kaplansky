@@ -1,0 +1,109 @@
+--- ../../../../graph/meet/proof/residual.cpp	2026-12-17 06:51:27.563865810 +0300
++++ again.cpp	2026-12-17 08:34:14.300170840 +0300
+@@ -57,44 +57,52 @@
+     if(ok)memo.save(key,bad);
+     return bad;
+  }
+- void dfs(int k,Mask U){
++ int added[16],depth=0;void join(Mask A,Mask B,int n){
++    calls++;
++    if(!n){assert(depth==16);opens++;cout<<h;for(int u:added)cout<<' '<<u;cout<<endl;return;}
++    while(__builtin_popcountll(A)>=n){
++        int i=low(A);A^=Mask(1)<<i;
++        for(auto m=B;m;m&=m-1){
++            int j=low(m);
++            if(i%N==j%N)continue;
++            W tmp;Word w=tmp.relation(P[i],P[j]);
++            if(w.n&&eliminate(w))continue;
++            if(w.n)eq.words.push_back(w);
++            added[depth++]=i;added[depth++]=j;join(A,B^(Mask(1)<<j),n-1);depth-=2;
++            if(w.n)eq.words.pop_back();
++        }
++    }
++ }
++ void grow(int k,Mask pool,Mask rest,Mask avail,Mask previous,int first){
+     ++calls;
+-    if((calls&32767)==0&&getenv("SEC")&&clock()>CLOCKS_PER_SEC*atof(getenv("SEC"))){
+-        cout<<h<<" incomplete "<<calls<<" "<<trials<<" "<<hits<<" "<<opens<<endl; exit(2);}
+-    while(U){
+-       bool folded=false;
+-       for(auto m=U;m&&!folded;m&=m-1){
+-          int i=low(m);
+-          for(auto z=m&(m-1);z;z&=z-1){
+-             int j=low(z);
+-             if(P[i].equal(P[j])){U^=(Mask(1)<<i)|(Mask(1)<<j);folded=true;break;}
+-          }
+-       }
+-       if(!folded)break;
+-    }
+-    if(!U){if(k==M)opens++;else shorts++;return;}
+-    int i=low(U);
+-    for(auto m=U;m;m&=m-1){int j=low(m);if(P[j].n<P[i].n)i=j;}
+-    U^=Mask(1)<<i;
+-    W tmp;
+-    for(auto m=U;m;m&=m-1){
+-        int j=low(m);
+-        if(i%N==j%N||i/N==j/N)continue;
+-        Word w=tmp.relation(P[i],P[j]);
+-        if(w.n&&eliminate(w))continue;
+-        if(w.n)eq.words.push_back(w);
+-        dfs(k,U^(Mask(1)<<j));
+-        if(w.n)eq.words.pop_back();
+-    }
+-    if(k==M)return;
+-    for(int q=0;q<N;q++)if(q!=i%N){
+-        B[k].invprod(A[q],P[i]);
+-        int j=0;while(j<k&&!B[k].equal(B[j]))++j;
+-        if(j<k)continue;
+-        for(int p=0;p<N;p++)P[N*k+p].product(A[p],B[k]);
+-        dfs(k+1,U|((((Mask(1)<<N)-1)^(Mask(1)<<q))<<(N*k)));
++    int a=6-__builtin_popcountll(avail);
++    if(k==4&&a>=3)grow(5,pool,pool,Mask(63)<<30,avail,a);
++    if(k==5&&first+a>=5)join(previous,avail,8-first-a);
++    if(a==first)return;
++    while(rest){
++        int i=low(rest);rest^=Mask(1)<<i;
++        if(k==4&&__builtin_popcountll(rest)+a<2)return;
++        if(k==5&&__builtin_popcountll(rest)+a+first<4)return;
++        for(auto m=avail;m;m&=m-1){
++            int j=low(m);
++            if(j%N==i%N)continue;
++            W tmp;Word w{nullptr,0};
++            if(!a){
++                B[k].invprod(A[j%N],P[i]);
++                int q=0;while(q<k&&!B[k].equal(B[q]))++q;
++                if(q<k)continue;
++                for(int p=0;p<N;p++)P[k*N+p].product(A[p],B[k]);
++            }else{
++                w=tmp.relation(P[i],P[j]);
++                if(w.n&&eliminate(w))continue;
++                if(w.n)eq.words.push_back(w);
++            }
++            added[depth++]=i;added[depth++]=j;grow(k,pool^(Mask(1)<<i),rest,avail^(Mask(1)<<j),previous,first);depth-=2;
++            if(w.n)eq.words.pop_back();
++        }
+     }
+  }
++ void dfs(int k,Mask U){grow(k,U,U,Mask(63)<<24,0,4);}
+  void run(string line){
+     istringstream f(line);int k,n,out;
+     f>>h>>r>>k>>n>>out;assert(r==2||r==3);eq.r=r;
+@@ -128,14 +136,16 @@
+        else eq.words.push_back(w);
+     }
+     if(ok)dfs(k,U);
+-    cout<<h<<" "<<r<<" "<<k<<" "<<calls<<" "<<trials<<" "<<hits<<" "<<opens<<" "<<shorts<<" "<<chrono::duration<double>(chrono::steady_clock::now()-now).count()<<endl;
++    cerr<<h<<" "<<r<<" "<<k<<" "<<calls<<" "<<trials<<" "<<hits<<" "<<opens<<" "<<shorts<<" "<<chrono::duration<double>(chrono::steady_clock::now()-now).count()<<endl;
+  }
+ };
+ int main(){
+  auto start=chrono::steady_clock::now();string line;
+  while(getline(cin,line)){
+     auto a=make_unique<Audit>();a->run(line);
+-    if(a->opens||a->shorts)return 1;
++    
+  }
+  cerr<<"elapsed "<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;
+ }
++
++

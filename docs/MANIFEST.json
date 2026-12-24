@@ -1,0 +1,55 @@
+{
+  "schema": "kaplansky_solver_74_manifest_v1",
+  "recorded_at": "2026-12-24",
+  "version": {
+    "name": "Kaplansky Zero-Divisor Solver 7.4.0",
+    "package_version": "7.4.0",
+    "run_engine_version_hash": "975f69b7b782a1969ef72856e81a81bef9069cf58fe20bd153d9d371c1dc2d83",
+    "note": "Root SHA256SUMS predates the final 7.4.0 edits (2026-12-18 01:29 vs 02:08)."
+  },
+  "tracked_runtime_artifacts": [
+    {
+      "path": "transfer/v4.bin",
+      "bytes": 7378460,
+      "sha256": "4175085538771b68542240f426babb86e78d754ace5a9c3202113fdb02f40a2f",
+      "description": "383271 extracted PairRule records (349129 portable, 34142 row-scoped)"
+    },
+    {
+      "path": "transfer/knowledge.gz",
+      "bytes": 4163000,
+      "sha256": "ae2c8db88aba551a1885cd52d3c17a2c21e653db78bc4e6e8e971581fe2492ca",
+      "description": "260222 verified equation-system records (244031 imported + 16191 mined from 280277 attempts)"
+    },
+    {
+      "path": "transfer/deletions64.bin",
+      "bytes": 8847580,
+      "sha256": "e48b0fa3cdd8a28d750358d935a1daf92e6ec27f374618a63ed1b1e97baff137",
+      "description": "Optional deletion-order hints for the 260222 embedded knowledge records"
+    }
+  ],
+  "excluded_sizes": {
+    "theoretical": ["1xm", "2xm", "odd n*m"],
+    "cycles_thresholds64": ["3x4", "3x6", "3x8", "3x10", "3x12", "3x14", "3x16", "3x18", "3x20", "3x22", "3x24", "3x26", "3x28", "3x30", "3x32", "3x34", "3x36", "4x14", "4x15"],
+    "five_by_twelve": {
+      "shape": "5x12",
+      "simple_graphs": 7849,
+      "simple_graph_visits": 1280798069,
+      "two_center_orbits": 604,
+      "two_center_assignments": 2304,
+      "two_center_nodes": 647861835,
+      "open": 0
+    },
+    "six_by_ten": {
+      "shape": "6x10",
+      "status": "first_pass_complete_partial_independent_audit",
+      "snapshot_archive_sha256": "59e2f71ec30d370ac9c48ac7082a497aa5e75076b1127d18836ae759dc6090fd",
+      "types_total": 784,
+      "parts_total": 13828,
+      "row_pair_probes": 18303664547,
+      "accepted_full_diagrams": 0,
+      "independently_reclosed_types": 109,
+      "depth_26_prefixes_rechecked": 80,
+      "full_independent_replay_type": "3.30.030.0030"
+    }
+  }
+}

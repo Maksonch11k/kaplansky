@@ -1,0 +1,106 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
+const {setTimeout:delay}=require('node:timers/promises')
+const assert=require('node:assert/strict')
+const {Knowledge,Reader,reducedSQL}=require('../transfer/knowledge.cjs')
+const {Maintenance,count,maxWorkers}=require('../transfer/maintenance.cjs')
+const {covers,minimizePairs,minimizeWords,valid,Subsets}=require('../transfer/reduce.cjs')
+const {native}=require('../engine/backend.cjs')
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'kap-mini-'))
+const pack=JSON.stringify,one=[0,0,1,0,1,0,1,1,0],u=[...one,0,2,2,1],p=pack(one),q=pack(u)
+const scoped=[3,0,1,0,1,0,1,1,2],wrong=[0,...scoped.slice(1)]
+const g=pack([2,[[1],[1,2]]]),s=pack([2,[[1]]])
+const n=Math.min(2,maxWorkers())
+let bank,pool,reader
+async function waitFor(f){
+  const end=Date.now()+30000
+  while(Date.now()<end){
+    if(pool.error)throw Error(pool.error)
+    if(f(pool.info()))return
+    await delay(20)
+  }
+  throw Error('timeout '+JSON.stringify(pool.info()))
+}
+async function test(){
+  assert(n>0)
+  assert.throws(()=>count(-1));assert.throws(()=>count(1.2));assert.throws(()=>count(maxWorkers()+1))
+  assert.equal(count('0'),0)
+  assert.equal(minimizePairs(wrong),undefined)
+  assert.deepEqual(minimizePairs(scoped),scoped)
+  assert.deepEqual(minimizePairs(u),one)
+  assert.equal(minimizeWords(2,[[1],[1,2]]).key,s)
+  assert.equal(minimizeWords(2,Array.from({length:65},()=>[1])).key,s)
+  assert(covers(p,q,1))
+  assert(!covers(pack(scoped),pack([0,...scoped.slice(1),0,2,2,0]),1))
+  assert(!covers(pack(scoped),pack([4,...scoped.slice(1),0,2,2,3]),1))
+  assert(!covers(pack([2,[[1]]]),pack([3,[[1],[1,2]]]),0))
+  assert(covers(pack([2,[[1,2]]]),pack([2,[[1],[-1,-2]]]),0))
+  bank=new Knowledge(tmp)
+  const plan=bank.db.prepare('EXPLAIN QUERY PLAN '+reducedSQL).all().map(row=>row.detail).join('\n')
+  assert.match(plan,/SCAN s\b/)
+  assert.match(plan,/SEARCH facts USING INTEGER PRIMARY KEY/)
+  assert.doesNotMatch(plan,/TEMP B-TREE/)
+  bank.apply('5x12',[[g,'solvable','5x12']], [u],[],false,[pack([3,...u.slice(1)]),pack(scoped)])
+  assert.equal(bank.info().pairs,1)
+  assert.equal(bank.info().systems,1)
+  reader=new Reader(bank.share())
+  assert(reader.get(g,2,[[1],[1,2]]))
+  pool=new Maintenance({bank},{workers:0,archive:false,batch:1})
+  assert.equal(pool.info().state,'off')
+  bank.apply('5x12',[],[],[],false,[pack(scoped)])
+  assert.equal(pool.info().pending,2)
+  pool.configure(n)
+  await waitFor(r=>r.incoming===2&&r.covered>=2&&r.rounds>=1&&r.remaining===0&&r.state==='idle')
+  const m=pool.info()
+  assert.equal(m.pending,0)
+  assert(!reader.get(g,2,[[1],[1,2]]))
+  assert(reader.get(s,2,[[1]]))
+  assert.equal(bank.db.prepare('select count(*) as n from reduce_pending').get().n,0)
+  assert.equal(bank.db.prepare('select count(*) as n from live_facts').get().n,3)
+  for(const row of bank.db.prepare('SELECT * FROM live_facts').all())assert(valid(row))
+  const short=bank.db.prepare('SELECT * FROM facts WHERE key=?').get(s)
+  assert.equal(bank.db.prepare('SELECT covered FROM facts WHERE key=?').get(g).covered,short.id)
+  assert.equal(bank.db.prepare('SELECT key FROM live_facts WHERE key=?').get(q),undefined)
+  if(bank.ram.info().full)assert.equal(bank.ram.info().records,3)
+  const sub=new Subsets(bank.file,bank.bits)
+  native.hints(bank.bits)
+  const old=key=>bank.db.prepare('SELECT * FROM facts WHERE key=?').get(key)
+  assert.equal(sub.search(old(q)).key,p)
+  assert.equal(sub.search(old(g)).key,s)
+  function checkRAM(){
+    if(!bank.ram.info().full)return
+    const fast=new Subsets('no-sql-access',bank.bits,bank.ram.share(),bank.reads)
+    assert.equal(fast.search(old(q)).key,p)
+    assert.equal(fast.search(old(g)).key,s)
+    assert.equal(fast.sqlBuckets,0)
+    assert.equal(fast.db,undefined)
+  }
+  checkRAM()
+  sub.db.close()
+  pool.configure(0);assert.equal(pool.info().state,'off')
+  await pool.close();reader.close();reader=null;bank.close()
+  bank=new Knowledge(tmp)
+  checkRAM()
+  pool=new Maintenance({bank},{workers:n,archive:false,batch:2})
+  assert.equal(pool.info().covered,m.covered)
+  bank.apply('6x10',[],[[...one,0,2,2,0]],[],false)
+  await waitFor(x=>x.covered>m.covered&&x.state==='idle')
+  assert.equal(pool.info().covered,m.covered+1)
+  // Simulate older entries whose minimization scan has already finished.
+  // The global pass alone must find both shorter proven replacements.
+  pool.configure(0)
+  const before=pool.info().folded
+  const tag=pack([2,[[1],[1,1,2,2]]])
+  bank.apply('4x15',[[tag,'failed','4x15']],[[...one,1,2,2,1]],[],false)
+  pool.metrics.scan=pool.high.get().id
+  pool.metrics.stop=pool.metrics.coverage=pool.metrics.coveredTo=0
+  pool.configure(n)
+  await waitFor(x=>x.folded>=before+2&&x.state==='idle')
+  assert.equal(bank.db.prepare('select count(*) as n from live_facts').get().n,3)
+  console.log('Scopes, minimization, shared visibility, coverage, resume OK',pool.info())
+}
+test().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{
+  await pool?.close();reader?.close();bank?.close()
+  for(const f of fs.readdirSync(tmp))fs.unlinkSync(path.join(tmp,f))
+  fs.rmdirSync(tmp)
+})

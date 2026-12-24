@@ -1,0 +1,4 @@
+6 {'cases': 23, 'touch': 1, 'old_nodes': 3839491, 'new_nodes': 3754619, 'old_probes': 648063, 'new_probes': 637333, 'old_cpu': 26.20162, 'new_cpu': 29.42722}
+7 {'cases': 31, 'touch': 2, 'old_nodes': 1338418, 'new_nodes': 1332259, 'old_probes': 542575, 'new_probes': 541240, 'old_cpu': 14.17095, 'new_cpu': 17.67075}
+0 {'cases': 54, 'touch': 3, 'old_nodes': 5177909, 'new_nodes': 5086878, 'old_probes': 1190638, 'new_probes': 1178573, 'old_cpu': 40.37257, 'new_cpu': 47.09797}
+350 historical rows closed. Both builds agree on all eligible rows and 67 independent cases.

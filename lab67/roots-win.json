@@ -1,0 +1,63 @@
+{
+  "platform": "win32",
+  "node": "v24.24.0",
+  "cpu": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+  "starts": 128,
+  "chunk": 512,
+  "tests": 262144,
+  "runs": 5,
+  "data": [
+    {
+      "version": "6.6.0",
+      "times": [
+        10352.703,
+        10553.943,
+        7841.632,
+        5470.629,
+        5497.361
+      ],
+      "counts": {
+        "checked": 262144,
+        "packets": 586,
+        "finished": 74,
+        "maxDepth": 27,
+        "open": 0,
+        "tail": 0,
+        "shape": 0,
+        "unknown": 0
+      },
+      "medianMS": 7841.632,
+      "visitsPerSecond": 33430
+    },
+    {
+      "version": "6.7.0",
+      "times": [
+        4355.08,
+        4304.186,
+        2170.925,
+        2152.609,
+        2164.281
+      ],
+      "counts": {
+        "checked": 262144,
+        "packets": 512,
+        "finished": 0,
+        "maxDepth": 32,
+        "open": 0,
+        "tail": 19205,
+        "shape": 710,
+        "unknown": 0
+      },
+      "medianMS": 2170.925,
+      "visitsPerSecond": 120752
+    }
+  ],
+  "paired": [
+    2.3772,
+    2.452,
+    3.6121,
+    2.5414,
+    2.54
+  ],
+  "medianRatio": 2.54
+}

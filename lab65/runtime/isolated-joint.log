@@ -1,0 +1,1 @@
+{"copy":"joint","n":6,"m":12,"i":426,"cpu":10670.976,"wall":10704.16437,"at10":9967.403,"polls":4848,"done":true,"tests":1,"stats":{"tests":1,"failed":0,"solvable":0,"collision":0,"byMap":1,"byPair":0,"byRetry":0,"dead":0,"open":0,"memoHits":0,"memoStores":0,"maxDepth":6,"byJoint":1,"jointNodes":264046,"jointProbes":488532}}

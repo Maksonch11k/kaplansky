@@ -1,0 +1,45 @@
+46 later 4 15 5 1093.43 561.19 1.948 81888 11344
+46 main 4 15 28 965.13 450.75 2.141 81959 12412
+46 archive 5 12 7 142.5 148.98 0.957 5004 4366
+46 later 5 12 12 845.46 545.16 1.551 98244 51734
+46 main 5 12 213 2722.08 1545.37 1.761 270171 116099
+pilot pilot 4 15 28 269.29 10.28 26.2 20503 34
+pilot archive 5 12 7 1375.39 154.0 8.931 76377 4366
+pilot pilot 5 12 213 784.29 202.55 3.872 136224 2896
+fronts 46                 69    316.157    203.790    1.551x  faster  59  >=10x   0  median 1.38
+fronts 5-off              15    683.716    241.381    2.833x  faster  15  >=10x   1  median 1.43
+fronts 20x20               3     22.507     18.596    1.210x  faster   3  >=10x   0  median 2.04
+fronts 30x30               3      6.945      2.169    3.202x  faster   3  >=10x   0  median 3.15
+fronts 32x32               3      8.660      2.618    3.308x  faster   3  >=10x   0  median 3.02
+fronts 34x34               3      1.952      1.356    1.440x  faster   2  >=10x   0  median 1.28
+fronts 40x40               3     11.260      3.662    3.075x  faster   3  >=10x   0  median 2.68
+fronts 42x42               3      3.676      1.977    1.859x  faster   2  >=10x   0  median 1.38
+fronts 48x48               3     14.742      4.864    3.031x  faster   3  >=10x   0  median 2.37
+fronts 64x64               3     31.860      8.548    3.727x  faster   3  >=10x   0  median 2.15
+fronts 72x80               3     44.462     23.659    1.879x  faster   3  >=10x   0  median 1.57
+fronts 80x96               3     60.433     36.218    1.669x  faster   3  >=10x   0  median 1.41
+fronts 100x100             3    141.959     52.800    2.689x  faster   3  >=10x   0  median 1.35
+fronts 100x128             3     90.874     55.449    1.639x  faster   3  >=10x   0  median 1.23
+fronts 128x128             3    345.988     73.255    4.723x  faster   3  >=10x   1  median 1.61
+long 46                    6   1750.113   1642.375    1.066x  faster   5  >=10x   0  median 1.07
+long 5-off                 3   4206.312   3016.783    1.394x  faster   2  >=10x   1  median 2.81
+long 30x30                 3    533.755    532.677    1.002x  faster   2  >=10x   0  median 1.00
+long 64x64                 3   1216.358   1109.697    1.096x  faster   3  >=10x   0  median 1.07
+long 100x100               3   4206.312   3016.783    1.394x  faster   2  >=10x   1  median 2.81
+original                  57   1141.562     56.100   20.349x  faster  47  >=10x  32  median 11.98
+original 30x30             3    418.797      2.781  150.614x  faster   3  >=10x   3  median 28.72
+original 32x32             3    155.180      2.634   58.919x  faster   3  >=10x   3  median 39.61
+original 34x34             3     11.070      0.890   12.434x  faster   3  >=10x   1  median 1.57
+original 40x40             3     31.042      2.666   11.644x  faster   3  >=10x   2  median 11.83
+original 42x42             3     17.218      1.127   15.278x  faster   1  >=10x   1  median 0.95
+original 48x48             3     49.902      3.019   16.530x  faster   3  >=10x   3  median 15.80
+original 64x64             3     73.172      6.706   10.911x  faster   3  >=10x   2  median 10.73
+words root                21    255.189    201.096    1.269x  faster  21  >=10x   0  median 1.49
+words suffix              19    201.052    126.700    1.587x  faster  18  >=10x   0  median 2.05
+holdout + extra           29    173.292    130.219    1.331x  faster  18  >=10x   3  median 1.20
+holdout + extra n=3        2      1.797      1.173    1.532x  faster   2  >=10x   0  median 1.53
+holdout + extra n=4        6     32.931      6.434    5.118x  faster   6  >=10x   3  median 7.39
+holdout + extra n=5        6     30.449     32.078    0.949x  faster   3  >=10x   0  median 1.06
+holdout + extra n=6        3     67.032     64.393    1.041x  faster   2  >=10x   0  median 1.04
+holdout + extra n=7        6     14.987     13.220    1.134x  faster   3  >=10x   0  median 1.08
+holdout + extra n=8        6     26.096     12.921    2.020x  faster   2  >=10x   0  median 0.99

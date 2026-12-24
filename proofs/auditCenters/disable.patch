@@ -1,0 +1,28 @@
+--- a/src/anchor.cpp
++++ b/src/anchor.cpp
+@@ -33,7 +33,6 @@
+  bool reject(Word w,Current next){
+     if(next.ok){
+       int h=memo.lookup(next.key);if(h>=0)return h;
+-      if(memo.subset(next.key))return true;
+     }
+     ++trials;int n=eq.words.size();bool bad=false;
+     if(n>=2&&n<=7&&w.n<=64){
+@@ -116,7 +115,6 @@
+           if(r==1)continue;
+           if(r<0)shifted=false;
+        }
+-       if(code&&find(ids,ids+q,code)!=ids+q)continue;
+        ids[q++]=code;candidates|=1ull<<j;
+     }
+     int z=0;
+--- a/six/reduce.hpp
++++ b/six/reduce.hpp
+@@ -59,7 +59,6 @@
+     for(auto g:rel.words)if(ok)ok=EquationCache::extend(key,g);
+     if(ok){
+       int a=memory.lookup(key);if(a>=0){++hit;return a;}
+-      if(memory.subset(key))return 1;
+     }
+     int n=rel.words.size();bool bad=false;++work;
+     if(n>=1&&n<=7&&w.n<=64){

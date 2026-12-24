@@ -1,0 +1,5 @@
+stars-A control wall, cpu, worker cpu, save (seconds) 72.011 70.908 69.403 1.131
+stars-joint prototype wall, cpu, worker cpu, save (seconds) 46.859 45.976 44.764 0.978
+stars-recheck control wall, cpu, worker cpu, save (seconds) 56.119 55.354 54.061 0.764
+stars30-A control wall, cpu, worker cpu, save (seconds) 48.365 47.648 46.536 0.702
+stars30-joint prototype wall, cpu, worker cpu, save (seconds) 56.422 55.639 54.051 0.793

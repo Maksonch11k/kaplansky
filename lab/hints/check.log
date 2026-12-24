@@ -1,0 +1,3 @@
+digest, id, archive, mode and file checks OK
+unproved proper subset rejected, source and scan cursor intact
+{ rows: 128, shortened: 89, removed: 89 }

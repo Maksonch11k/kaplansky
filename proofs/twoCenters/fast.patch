@@ -1,0 +1,303 @@
+--- a/src/anchor.cpp
++++ b/src/anchor.cpp
+@@ -48,7 +48,7 @@
+  int adj[12]{},twin[12]{},paired[60]{};
+  W A[5];int active=0,probes=0,roots=0;
+  int slots[6]={0,3,4,7,8,9};
+- Proof2 hTest;
++
+  bool has(int i,int j){return adj[i]>>j&1;}
+  bool legal(int u,int v){
+    int i=u/5,j=v/5;
+@@ -63,6 +63,8 @@
+    return !(adj[i]&twin[j])&&!(adj[j]&twin[i]);
+  }
+  bool install(int k){
++   assert(generation[k]!=~U(0));++generation[k];
++   fill_n(lengths+5*k,5,-1);
+    for(int i=0;i<k;i++)if(b[i].same(b[k]))return false;
+    for(int j=0;j<5;j++){
+      W &w=P[5*k+j];w.n=0;w.append(A[j]);w.append(b[k]);
+@@ -79,37 +81,83 @@
+    dfs(k,mask);
+    paired[u]=paired[v]=-1;a^=1<<j;d^=1<<i;
+  }
+- bool projection(Word w){
++ bool projection(Word w,bool& charged){
+     int seen=0;for(int a:w)seen|=1<<abs(a);
+     if((seen&12)==12||w.n>31)return false;
+     int32_t v[32];for(int j=0;j<w.n;j++)v[j]=abs(w[j])==3?w[j]>0?2:-2:w[j];
+-    ++probes;
+-    return hTest.chart.lookup({v,w.n}).id[0]==0;
++    charged=true;
++    return Coverage::label({v,w.n})==0;
++ }
++ // While column c is active, all columns < c are immutable. Changes to
++ // either argument require a fresh install of the larger column first.
++ U generation[12]{};
++ struct Relation { U stamp=0,code; W raw; Word word; bool skip,charged; };
++ Relation cache[60][60];
++ Relation& relation(int i,int j){
++   auto& item=cache[i][j];
++   U stamp=generation[max(i,j)/5];
++   if(item.stamp!=stamp){
++      item.stamp=stamp;
++      Word w=item.raw.relation(P[i],P[j]);
++      item.word=w;
++      item.code=canonical(w);
++      item.charged=false;
++      item.skip=w.n&&projection(w,item.charged);
++   }
++   return item;
++ }
++ int lengths[60]{};
++ int prevF=0;W prevChange;
++ U epoch=0,serial[35]{},last=~U(0);
++ bool lastShifted=false,lastResult=false;
++ bool prepare(bool& shifted){
++   // An append assigns a fresh serial. A pop restores the ancestor.
++   // install() depends only on that sequence. reject() updates scratch
++   // and proof caches, never the active substitution or transformed R.
++   U id=serial[eq.words.size()];
++   if(last!=id){
++     last=id;
++     lastResult=proof.install(eq,lastShifted);
++     // Product lengths depend solely on (f,change) and the column.
++     // install(k) separately invalidates all five products in column k.
++     if(lastShifted&&!lastResult&&(prevF!=proof.sub.f||!prevChange.same(proof.sub.change))){
++       prevF=proof.sub.f;
++       prevChange.n=proof.sub.change.n;
++       copy_n(proof.sub.change.v,prevChange.n,prevChange.v);
++       fill_n(lengths,60,-1);
++     }
++   }
++   shifted=lastShifted;
++   return lastResult;
+  }
+  void dfs(int k,U mask){
+     ++work[k];
+     if((++calls%1024)==0&&cap>0&&clock()-began>cap*CLOCKS_PER_SEC)throw 1;
+     if(!mask){if(k==12)++opens;else ++shorts;return;}
+     bool shifted=false;
+-    if(proof.install(eq,shifted))return;
++    if(prepare(shifted))return;
+     int i=-1,best=100000;
+     for(U t=mask;t;t&=t-1){
+       int j=__builtin_ctzll(t);
+       int len=P[j].n;
+-      if(shifted&&proof.sub.transform(proof.tmp,{P[j].v,P[j].n}))len=proof.tmp.n;
++      if(shifted){
++        if(lengths[j]<0)lengths[j]=proof.sub.transform(proof.tmp,{P[j].v,P[j].n})?proof.tmp.n:len;
++        len=lengths[j];
++      }
+       int score=5*len;
+       if(score<best)best=score,i=j;
+     }
+     mask^=1ull<<i;
+-    W tmp;U candidates=0;U ids[60];int q=0,d=eq.words.size();
++    U candidates=0;U ids[60];int q=0,d=eq.words.size();
+     for(U u=mask;u;u&=u-1){
+        int j=__builtin_ctzll(u);
+        if(!legal(i,j))continue;
+-       Word w=tmp.relation(P[i],P[j]);
+-       U code=canonical(w);bool forced=!w.n;
++       const auto& item=relation(i,j);Word w=item.word;
++       U code=item.code;bool forced=!w.n;
+        if(code)for(int r=d;r;r--)if(code==saved[r].id)forced=true;
+        if(forced){extend(k,mask^(1ull<<j),i,j);return;}
+-       if(projection(w))continue;
++       probes+=item.charged;
++       if(item.skip)continue;
+        if(shifted){
+           int r=proof.reject(w,eng);
+           if(r==2){extend(k,mask^(1ull<<j),i,j);return;}
+@@ -124,9 +172,9 @@
+        int j=__builtin_ctzll(u);U code=ids[z++];
+        Current next=saved[d];next.id=code;
+        next.ok=next.ok&&insert(next.key,code);
+-       Word w=tmp.relation(P[i],P[j]);
++       Word w=relation(i,j).word;
+        if(!shifted&&reject(w,next))continue;
+-       saved[d+1]=next;eq.words.push_back(w);
++       saved[d+1]=next;eq.words.push_back(w);assert(epoch!=~U(0));serial[d+1]=++epoch;
+        extend(k,mask^(1ull<<j),i,j);eq.words.pop_back();
+     }
+     if(k==12)return;
+--- a/native/tail_cosets.hpp
++++ b/native/tail_cosets.hpp
+@@ -5,6 +5,9 @@
+ #include <cstdlib>
+ #include <type_traits>
+ #include <vector>
++#if defined(__SSE2__)
++#include <emmintrin.h>
++#endif
+ 
+ namespace kap {
+ // Low-rank HLT. Entries are a coset number in the low bits and a
+@@ -18,8 +21,8 @@
+     using V=uint32_t;
+     static constexpr V mask=65535u,upper=~mask;
+     int n,limit;
+-    V F[Max+1],T[Max+1][Degree];
+-    struct Join{V x,y,d;};
++    alignas(64) V F[Max+1];alignas(64) V T[Max+1][Degree];
++    struct Join{V x,y;};
+     Join stack[Degree*Max+1];
+     struct Spelling {int size;uint8_t w[64];} rel[8*Rotations+9];
+     int added=0;
+@@ -36,20 +39,47 @@
+     bool join(V x,V y,V d){
+         // Each union permanently removes a representative and adds
+         // at most Degree pending joins. This bounds the entire stack.
+-        int count=1;stack[0]={x,y,d};
++        // d occupies high bits only, so find(x-d) == find(x)-d.
++        // Store the shifted left endpoint directly in each pending pair.
++        int count=1;stack[0]={x-d,y};
+         do{
+             auto z=stack[--count];
+-            V u=find(z.x),v=find(z.y),e=z.d+(v&upper)-(u&upper);
++            V u=find(z.x),v=find(z.y),e=(v&upper)-(u&upper);
+             V a=u&mask,b=v&mask;
+             if(a==b){if(e)return true;continue;}
+-            if(a<b){std::swap(a,b);e=-e;}
++            e=a<b?-e:e;
++            V c=std::min(a,b);
++            a=std::max(a,b);b=c;
+             F[a]=b|e;
+-            for(int s=0;s<Degree;s++){
++            // Merge four transitions in parallel. The lower row keeps
++            // every occupied slot. A conflict is queued only if both
++            // slots are defined, in exactly the original order.
++#if defined(__SSE2__)
++            const auto left=_mm_loadu_si128((const __m128i*)T[a]);
++            const auto right=_mm_loadu_si128((const __m128i*)T[b]);
++            const auto nol=_mm_cmpeq_epi32(left,_mm_setzero_si128());
++            const auto nor=_mm_cmpeq_epi32(right,_mm_setzero_si128());
++            const auto adjusted=_mm_sub_epi32(left,_mm_set1_epi32(e));
++            const auto take=_mm_andnot_si128(nol,nor);
++            const auto filled=_mm_or_si128(right,_mm_and_si128(take,adjusted));
++            _mm_storeu_si128((__m128i*)T[b],filled);
++            const auto lo=_mm_unpacklo_epi32(adjusted,right);
++            const auto hi=_mm_unpackhi_epi32(adjusted,right);
++            unsigned bits=15^_mm_movemask_ps(_mm_castsi128_ps(_mm_or_si128(nol,nor)));
++            _mm_storel_epi64((__m128i*)&stack[count],lo);count+=bits&1;
++            _mm_storel_epi64((__m128i*)&stack[count],_mm_srli_si128(lo,8));count+=(bits>>1)&1;
++            _mm_storel_epi64((__m128i*)&stack[count],hi);count+=(bits>>2)&1;
++            _mm_storel_epi64((__m128i*)&stack[count],_mm_srli_si128(hi,8));count+=bits>>3;
++            constexpr int first=4;
++#else
++            constexpr int first=0;
++#endif
++            for(int s=first;s<Degree;s++){
+                 V w=T[a][s];
+-                if(!w)continue;
+                 V h=T[b][s];
+-                if(!h)T[b][s]=w-e;
+-                else stack[count++]={w,h,e};
++                T[b][s]=h|((w-e)&-V((w!=0)&(h==0)));
++                stack[count]={w-e,h};
++                count+=int(w!=0)&int(h!=0);
+             }
+         }while(count);
+         return false;
+@@ -58,15 +88,31 @@
+     int scan(int i,const Spelling& r){
+         const auto* lo=r.w;const auto* hi=lo+r.size;
+         V x=i,y=i,w;
+-        while(lo<hi&&(w=T[x&mask][*lo])){x=find((x&upper)+w);++lo;}
+-        while(hi>lo&&(w=T[y&mask][hi[-1]^1])){y=find((y&upper)+w);--hi;}
++        // A defined transition of a merged row still denotes the same
++        // equality modulo the joins. Follow it directly. Resolve an empty
++        // slot through F before any insertion. At a complete scan join()
++        // resolves both endpoints, and equal row numbers cancel exactly.
++        for(;;){
++            while(lo<hi&&(w=T[x&mask][*lo])){x=(x&upper)+w;++lo;}
++            if(lo==hi||!F[x&mask])break;
++            x=(x&upper)+F[x&mask];
++        }
++        for(;;){
++            while(hi>lo&&(w=T[y&mask][hi[-1]^1])){y=(y&upper)+w;--hi;}
++            if(lo==hi||!F[y&mask])break;
++            y=(y&upper)+F[y&mask];
++        }
+         V d=(y&upper)-(x&upper);
+         x&=mask;y&=mask;
+         if(Full){
+             if(n+(hi-lo)-1>limit)return -1;
+-            while(hi-lo>=2){
++            while(hi-lo>=2&&x==y){
+                 int s=*lo++,t=unit();
+-                put(x,s,t,0);if(x==y && s==(hi[-1]^1)){--hi;y=t;}x=t;
++                put(x,s,t,0);if(s==(hi[-1]^1)){--hi;y=t;}x=t;
++            }
++            // Once the ends differ, every new row is above y.
++            while(hi-lo>=2){
++                int s=*lo++,t=unit();put(x,s,t,0);x=t;
+             }
+         }
+         if(hi==lo)return x==y?d!=0:join(x,y,d);
+@@ -93,6 +139,21 @@
+     partial:
+         // An optional trial never turns budget exhaustion into a proof.
+         if constexpr(Short)return false;
++        // Preserve the full order, including all partial deductions.
++        // scan() may merge the row or fill a slot used by the second
++        // relation. Re-read its transitions after the first scan.
++        if(nr==2){
++            auto& a=rel[0];auto& b=rel[1];
++            int a1=a.w[0],a2=a.w[a.size-1]^1,b1=b.w[0],b2=b.w[b.size-1]^1;
++            for(int j=i;j<=n;++j)if(!F[j]){
++                auto row=T[j];
++                if(row[a1]|row[a2]){
++                    if(scan<false>(j,a))return true;
++                    if(F[j])continue;
++                }
++                if((row[b1]|row[b2])&&scan<false>(j,b))return true;
++            }
++        }else
+         for(int j=i;j<=n;j++)if(!F[j]){
+             for(int t=0;t<nr&&!F[j];++t){
+                 auto &s=rel[t];
+--- a/native/kap_engine.hpp
++++ b/native/kap_engine.hpp
+@@ -996,27 +996,25 @@
+     }
+     bool shortProof(Word w) {
+         for(int depth=0;depth<=8;depth++){
+-            if(simple(w))return true;
+-            int counts[2]={},pairs[2]={};
+-            int prev=w[w.n-1];
++            if(w.n<=4)return true;
++            // Each pair contributes exactly once, including the wrap.
++            // Values ±1, ±2 give 16 distinct slots in [-12,12]+12.
++            int hist[25]={},ones=0,prev=w[w.n-1];
+             for(int x:w){
+-                ++counts[std::abs(x)-1];
+-                if(std::abs(prev)!=std::abs(x)){
+-                    // a,-b and b,-a have the same sign product.
+-                    ++pairs[(prev<0)==(x<0)];
+-                }
++                ++hist[12+5*prev+x];
++                ones+=std::abs(x)==1;
+                 prev=x;
+             }
++            const int counts[2]={ones,w.n-ones};
+             if(counts[0]<=1||counts[1]<=1)return true;
++            // simple() needs exactly x and -x outside the two y-runs.
++            if((counts[0]==2||counts[1]==2)&&simple(w))return true;
+             if(depth==8)return false;
+-            // Each crossing contributes to one move per direction only
+-            // if the positive a is on the correct side. Count explicitly.
+             int win=0,a=0,b=0;
+             for(int u:{1,2})for(int sign:{1,-1}){
+-                if(pairs[sign<0]*2<=counts[u-1])continue;
+-                int v=sign*(3-u),cross=0,prior=w[w.n-1];
+-                for(int x:w){cross+=(prior==u&&x==-v)||(prior==v&&x==-u);prior=x;}
+-                int gain=2*cross-counts[u-1];
++                const int v=sign*(3-u);
++                const int cross=hist[12+5*u-v]+hist[12+5*v-u];
++                const int gain=2*cross-counts[u-1];
+                 if(gain>win){win=gain;a=u;b=v;}
+             }
+             if(!win)return false;

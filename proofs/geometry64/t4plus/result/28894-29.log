@@ -1,0 +1,36 @@
+paths 155663 nodes 1475490
+progress 1000000 2013 0 12 16.8702
+progress 2000000 2910 0 12 42.2008
+progress 3000000 3793 0 12 71.5386
+alt 116958 good 30842 fail 0
+k 6 L 30 aut 72 tested 3047444 left 0 cpu 72.5784 cores 3839 done 1
+1 1 canon 1 pass 1 group 0 shift 0 repeat 0 HLT 0
+2 5 canon 4 pass 4 group 0 shift 0 repeat 0 HLT 0
+3 29 canon 9 pass 9 group 0 shift 0 repeat 0 HLT 0
+4 132 canon 109 pass 109 group 0 shift 0 repeat 0 HLT 0
+5 1363 canon 963 pass 957 group 6 shift 0 repeat 0 HLT 0
+6 9132 canon 4668 pass 4557 group 69 shift 38 repeat 0 HLT 4
+7 54684 canon 23219 pass 23203 group 16 shift 0 repeat 0 HLT 0
+8 4866 canon 3219 pass 3005 group 131 shift 17 repeat 0 HLT 66
+9 21699 canon 13723 pass 3839 group 2056 shift 35 repeat 0 HLT 7793
+10 151980 canon 151980 pass 75605 group 642 shift 2 repeat 0 HLT 74961
+11 980283 canon 980283 pass 13905 group 9030 shift 29 repeat 0 HLT 957213
+12 119359 canon 119359 pass 99053 group 1451 shift 0 repeat 0 HLT 15378
+13 1335905 canon 1335905 pass 13377 group 26752 shift 49 repeat 0 HLT 1292937
+14 202311 canon 202311 pass 22633 group 7755 shift 2 repeat 0 HLT 169384
+15 161539 canon 161539 pass 5513 group 8264 shift 6 repeat 0 HLT 147614
+16 39821 canon 39821 pass 1011 group 1848 shift 6 repeat 0 HLT 36902
+17 8658 canon 8658 pass 102 group 380 shift 1 repeat 0 HLT 8169
+18 935 canon 935 pass 98 group 56 shift 0 repeat 0 HLT 775
+19 573 canon 573 pass 20 group 71 shift 0 repeat 0 HLT 482
+20 154 canon 154 pass 1 group 1 shift 0 repeat 0 HLT 152
+21 11 canon 11 pass 0 group 0 shift 0 repeat 0 HLT 11
+22 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+23 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+24 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+25 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+26 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+27 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+28 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+29 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+30 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0

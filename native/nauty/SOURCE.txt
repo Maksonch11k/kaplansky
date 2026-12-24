@@ -1,0 +1,4 @@
+Subset of nauty 2.9.3 for sparse graphs. Copyright Brendan McKay.
+Source https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz
+Archive SHA-256 9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b
+See COPYRIGHT and LICENSE-2.0.txt. The Turbo wrapper is ../bridge66.c.

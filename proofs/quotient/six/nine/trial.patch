@@ -1,0 +1,52 @@
+--- ../../../graph/meet/proof/residual.cpp	2026-12-17 06:51:27.563865810 +0300
++++ trial.cpp	2026-12-17 08:30:23.164002818 +0300
+@@ -57,7 +57,7 @@
+     if(ok)memo.save(key,bad);
+     return bad;
+  }
+- void dfs(int k,Mask U){
++ void dfs(int k,Mask U,Mask holes=0){
+     ++calls;
+     if((calls&32767)==0&&getenv("SEC")&&clock()>CLOCKS_PER_SEC*atof(getenv("SEC"))){
+         cout<<h<<" incomplete "<<calls<<" "<<trials<<" "<<hits<<" "<<opens<<endl; exit(2);}
+@@ -72,18 +72,18 @@
+        }
+        if(!folded)break;
+     }
+-    if(!U){if(k==M)opens++;else shorts++;return;}
++    if(!U){if(k==M)opens++;return;}
+     int i=low(U);
+     for(auto m=U;m;m&=m-1){int j=low(m);if(P[j].n<P[i].n)i=j;}
+     U^=Mask(1)<<i;
+-    W tmp;
++    if(__builtin_popcountll(holes)<4)dfs(k,U,holes|(Mask(1)<<i));W tmp;
+     for(auto m=U;m;m&=m-1){
+         int j=low(m);
+         if(i%N==j%N||i/N==j/N)continue;
+         Word w=tmp.relation(P[i],P[j]);
+         if(w.n&&eliminate(w))continue;
+         if(w.n)eq.words.push_back(w);
+-        dfs(k,U^(Mask(1)<<j));
++        dfs(k,U^(Mask(1)<<j),holes);
+         if(w.n)eq.words.pop_back();
+     }
+     if(k==M)return;
+@@ -92,7 +92,7 @@
+         int j=0;while(j<k&&!B[k].equal(B[j]))++j;
+         if(j<k)continue;
+         for(int p=0;p<N;p++)P[N*k+p].product(A[p],B[k]);
+-        dfs(k+1,U|((((Mask(1)<<N)-1)^(Mask(1)<<q))<<(N*k)));
++        dfs(k+1,U|((((Mask(1)<<N)-1)^(Mask(1)<<q))<<(N*k)),holes);
+     }
+  }
+  void run(string line){
+@@ -135,7 +135,8 @@
+  auto start=chrono::steady_clock::now();string line;
+  while(getline(cin,line)){
+     auto a=make_unique<Audit>();a->run(line);
+-    if(a->opens||a->shorts)return 1;
++    
+  }
+  cerr<<"elapsed "<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;
+ }
++

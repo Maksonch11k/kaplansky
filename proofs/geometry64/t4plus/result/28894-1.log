@@ -1,0 +1,36 @@
+paths 155663 nodes 1475490
+progress 1000000 1972 0 12 17.0122
+progress 2000000 2705 0 10 45.2182
+progress 3000000 3345 0 12 75.4263
+alt 148691 good 35912 fail 0
+k 6 L 30 aut 72 tested 3637967 left 0 cpu 93.0375 cores 3816 done 1
+1 1 canon 1 pass 1 group 0 shift 0 repeat 0 HLT 0
+2 5 canon 4 pass 4 group 0 shift 0 repeat 0 HLT 0
+3 29 canon 9 pass 9 group 0 shift 0 repeat 0 HLT 0
+4 132 canon 109 pass 109 group 0 shift 0 repeat 0 HLT 0
+5 1363 canon 963 pass 957 group 6 shift 0 repeat 0 HLT 0
+6 9132 canon 4668 pass 4557 group 69 shift 38 repeat 0 HLT 4
+7 54684 canon 23219 pass 23203 group 16 shift 0 repeat 0 HLT 0
+8 4353 canon 2895 pass 2757 group 92 shift 14 repeat 0 HLT 32
+9 19927 canon 12742 pass 3816 group 1779 shift 40 repeat 0 HLT 7107
+10 151839 canon 151839 pass 76115 group 604 shift 5 repeat 0 HLT 74394
+11 987040 canon 987040 pass 17190 group 8102 shift 17 repeat 0 HLT 961653
+12 156862 canon 156862 pass 125330 group 1545 shift 8 repeat 0 HLT 25775
+13 1729300 canon 1729300 pass 22170 group 30126 shift 30 repeat 0 HLT 1673385
+14 315151 canon 315151 pass 28316 group 9490 shift 7 repeat 0 HLT 273010
+15 197281 canon 197281 pass 5774 group 11358 shift 1 repeat 0 HLT 179979
+16 41414 canon 41414 pass 1446 group 2502 shift 0 repeat 0 HLT 37416
+17 11638 canon 11638 pass 191 group 483 shift 0 repeat 0 HLT 10947
+18 1725 canon 1725 pass 116 group 85 shift 0 repeat 0 HLT 1510
+19 653 canon 653 pass 78 group 28 shift 0 repeat 0 HLT 546
+20 445 canon 445 pass 1 group 2 shift 0 repeat 0 HLT 442
+21 9 canon 9 pass 0 group 0 shift 0 repeat 0 HLT 9
+22 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+23 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+24 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+25 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+26 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+27 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+28 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+29 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+30 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0

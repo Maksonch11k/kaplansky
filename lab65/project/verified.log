@@ -1,0 +1,15 @@
+Results /home/mtano/kaplansky_v3/research/turbo65/algorithm/project/../tmp.tWQ3flYdqs
+substitutions 91535 proofs 10346 learned 4506 replays 4506 surviving cores 2724 checks 13506
+{"value":"","budget":0,"stats":[0,0,0,0,0,0]}
+{"value":"-1","budget":0,"stats":[0,0,0,0,0,0]}
+{"value":"3x","budget":0,"stats":[0,0,0,0,0,0]}
+{"value":"1000001","budget":0,"stats":[0,0,0,0,0,0]}
+{"value":"1","budget":65536,"stats":[9286,6770,1904,1531,1044,2283]}
+{"value":"2","budget":2,"stats":[2,2,2,0,0,0]}
+{"value":"0","budget":0,"stats":[0,0,0,0,0,0]}
+repeat.log (5, 12) 32 1972 1874 1.053 110210 98418
+repeat.log (6, 10) 12 395 324 1.22 3188 1334
+repeat.log (7, 10) 12 929 959 0.969 8774 6926
+repeat.log (8, 8) 12 1387 1341 1.034 75828 62310
+repeat.log (6, 12) 12 1937 2125 0.912 8904 8904
+repeat.log all 80 6621 6623 1.0 206904 177892

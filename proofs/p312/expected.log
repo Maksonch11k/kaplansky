@@ -1,0 +1,34 @@
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 1 vis 17 survivors 4
+4 count 5 vis 176 survivors 3
+5 count 6 vis 798 survivors 37
+6 count 7 vis 2278 survivors 24
+7 count 9 vis 6890 survivors 4
+8 count 10 vis 15116 survivors 1
+9 count 12 vis 34379 survivors 1
+10 count 13 vis 62705 survivors 0
+3 4 0 0
+4 3 0 0
+5 37 0 0
+6 24 0 0
+7 4 0 0
+8 1 0 0
+9 1 0 0
+1 count 1 vis 1 survivors 1
+2 count 2 vis 14 survivors 7
+3 count 2 vis 66 survivors 24
+4 count 6 vis 843 survivors 257
+5 count 10 vis 3601 survivors 632
+6 count 13 vis 11226 survivors 855
+7 count 13 vis 31699 survivors 583
+8 count 16 vis 77788 survivors 266
+9 count 17 vis 177880 survivors 77
+10 count 19 vis 361781 survivors 33
+got 98
+1484 triples, 202 passed
+202 26 15724 207 552 1375232 39 16
+aa7b81c44e5cdbd65dc6791dddb79ce3f2137852d04ed402b095a708ac63a8ed  s2
+f4bb23c847e1d573d166d4cfe73c6b0e03beb17257252ff15d556978a6c4d967  s4
+dfc544e0a24330b0bc1c16a489eb1f4265cb505ff78d6cf690b107bb50bde330  joint
+6926ba15073f5ed57f89cd38d4c31231bfdc08320588a7e1d467d0d9411789f8  colors

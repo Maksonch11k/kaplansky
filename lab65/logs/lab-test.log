@@ -1,0 +1,65 @@
++ nice -n18 node tests/check.cjs
+3x10 666 native / JS / partitions OK
+4x6 634 native / JS / partitions OK
+4x7 4371 native / JS / partitions OK
+HTTP / workers / SQLite OK 179
++ nice -n18 node tests/accelerated.cjs
+3x12 complete, resumed, split 202/202/202 open=0
+4x6 complete, resumed, split 179/179/179 open=0
+4x7 complete, resumed, split 458/458/458 open=0
+4x8 complete, resumed, split 2374/2432/2374 open=0
+5x6 complete, resumed, split 16621/16621/16621 open=0
+3x512 bounded smoke test OK
+8x512 bounded smoke test OK
+13x16 bounded smoke test OK
+16x80 bounded smoke test OK
+32x128 bounded smoke test OK
+33x80 bounded smoke test OK
+64x64 bounded smoke test OK
+Independent optional graph traversal verified
++ nice -n18 node tests/proofs64.cjs
+Fresh summaries, both orientations, paused lookup and explicit enumeration OK
++ nice -n18 node --test --test-concurrency=1 tests/runtime63.cjs tests/resilience.test.cjs tests/supervisor.test.cjs
+WSL backup pending. Local checkpoint retained. EEXIST: file already exists, mkdir '/tmp/kap-resilience-1bTFkQ/wsl'
+WSL backup available again
+Persisted before kill / restored / resumed / paused: 8310 8310 18318 21950
+✔ survive source loss, resume after a crash, mirror on reconnect (10825.328445ms)
+✔ reserve roots, dispatch before sync, batch unique pending keys, replay only uncommitted slices (483.423802ms)
+✔ SQLite rollback leaves the attempted slice replayable and never promotes a conflict to a fact (253.902033ms)
+✔ short tail requests and exact suffix splitting exhaust every serial DFS path once (367.838763ms)
+✔ root cache checks width and version, lessons keep stable IDs on a score-only reorder (199.28092ms)
+✔ a stop requested mid-packet saves the original unstarted suffix and resets the flag on resume (319.996073ms)
+✔ coalesced usage keeps hit and cell totals for independent packets (224.345343ms)
+✔ PASSIVE checkpoint worker is lazy, preserves FULL and restores auto-checkpoint on failure (243.051304ms)
+✔ kill after a FULL commit with a background checkpoint active and replay both WALs (489.28084ms)
+✔ deferred ranking survives a rollback and flushes once on pause (237.558929ms)
+Копирую знания из /tmp/kap63-pending-YNUhFE/prior/knowledge.sqlite
+✔ a search worker observes stop inside a slice and returns a resumable cursor (50.501903ms)
+✔ legacy FIFO migrates only in the inherited copy, keeps exact keys and restores the index after rollback (140.823733ms)
+✔ only active searches limit verification batches, paused scans retain full throughput (177.573587ms)
+✔ overlap an early checkpoint only after the whole pool refills, keep published progress and pause durable (275.903005ms)
+✔ launcher restarts its own failed server and releases the queue lock (1774.95196ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16381.68692
++ nice -n18 node tests/reduction63.cjs
+Reconfiguration, rollback, subset tags, pending, restored filter OK 2317 2317
++ nice -n18 node tests/ram6.cjs
+Shared index, collisions, publication, proof cache and fallback OK {
+  n: 70000,
+  bytes: 21004248,
+  insertMs: 78.561518,
+  lookupMs: 22.612235999999996
+}
++ nice -n18 node lab65/test.cjs
+mode on passed
+worker pause, restart and proof counters passed
+mode off passed
+mode gap passed
+mode invalid passed
+Turbo 6.5 Lab passed

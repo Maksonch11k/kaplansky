@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import os,sys
+d=Path(__file__).resolve().parent
+head=tuple(map(int,input().split()))
+i,a,b,c=head
+assert sys.argv[1:]==['0'] and i>=0
+key=head+tuple(int(os.environ[name])for name in 'RST')
+if i<51:exe=d/'anchor.base'
+else:
+ exe=d/'anchor.fast'
+ rows=[tuple(map(int,line.split()))for line in (d/'actual').read_text().splitlines()]
+ v,=(row for row in rows if row[:7]==key)
+ a,b,c,r,s,t=v[8:]
+ os.environ.update(R=str(r),S=str(s),T=str(t))
+rfd,wfd=os.pipe()
+os.write(wfd,f'{i} {a} {b} {c}\n'.encode())
+os.close(wfd)
+os.dup2(rfd,0)
+os.execv(exe,[str(exe),'0'])

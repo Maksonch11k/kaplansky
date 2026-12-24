@@ -1,0 +1,11 @@
+--- joint/worker.cjs	2026-12-17 08:04:20.716227551 +0300
++++ joint30/worker.cjs	2026-12-17 10:34:07.498987871 +0300
+@@ -193,7 +193,7 @@
+     const start=performance.now()
+     yieldAt=start+12
+     const deadline=start+(splitSoon?Math.min(ms,32):ms)
+-    jointUntil=splitSoon?0:start+10000
++    jointUntil=splitSoon?0:start+30000
+     if(task)return parentPort.postMessage(run(task,deadline,32768))
+     // All tasks keep their own exact cursor and statistics. The unstarted
+     // suffix stays in the supervisor's queue, also when the worker dies.

@@ -1,0 +1,115 @@
+{
+  "os": "linux",
+  "cpu": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+  "node": "v24.12.0",
+  "rows": [
+    {
+      "name": "40x40 #50991, all first-level ordinals individually",
+      "repeats": 7,
+      "results": [
+        {
+          "version": "6.5",
+          "tested": 1479,
+          "bySibling": 1451,
+          "byIso": 0,
+          "descended": 21,
+          "medianMs": 69.67
+        },
+        {
+          "version": "6.6",
+          "tested": 1479,
+          "bySibling": 1451,
+          "byIso": 11,
+          "descended": 13,
+          "medianMs": 76.17
+        }
+      ]
+    },
+    {
+      "name": "40x40 #50991, 512 tests of 6.5 per surviving child",
+      "repeats": 7,
+      "results": [
+        {
+          "version": "6.5",
+          "intervals": 21,
+          "tests": 10752,
+          "byIso": 0,
+          "open": 0,
+          "medianMs": 74.7
+        },
+        {
+          "version": "6.6",
+          "intervals": 21,
+          "tests": 6664,
+          "byIso": 9,
+          "open": 0,
+          "medianMs": 30.83
+        }
+      ]
+    },
+    {
+      "name": "6x12 lab65 i=1350",
+      "repeats": 7,
+      "results": [
+        {
+          "version": "6.5",
+          "intervals": 1,
+          "tests": 8192,
+          "byIso": 0,
+          "open": 0,
+          "medianMs": 53.63
+        },
+        {
+          "version": "6.6",
+          "intervals": 1,
+          "tests": 8192,
+          "byIso": 0,
+          "open": 0,
+          "medianMs": 52.5
+        }
+      ]
+    },
+    {
+      "name": "lab/fronts rectangular fans",
+      "repeats": 7,
+      "results": [
+        {
+          "version": "6.5",
+          "intervals": 8,
+          "tests": 11452,
+          "byIso": 0,
+          "open": 0,
+          "medianMs": 11.56
+        },
+        {
+          "version": "6.6",
+          "intervals": 8,
+          "tests": 11452,
+          "byIso": 1179,
+          "open": 0,
+          "medianMs": 20.1
+        }
+      ]
+    },
+    {
+      "name": "9x10 first complete function, planner only",
+      "repeats": 5,
+      "results": [
+        {
+          "version": "6.5",
+          "raw": 10746,
+          "skipped": 10604,
+          "retained": 142,
+          "medianMs": 104.72
+        },
+        {
+          "version": "6.6",
+          "raw": 10746,
+          "skipped": 10604,
+          "retained": 142,
+          "medianMs": 31.77
+        }
+      ]
+    }
+  ]
+}

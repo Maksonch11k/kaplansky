@@ -1,0 +1,7 @@
+seed {(-1, 0), (1, 1), (0, 0)}
+classes 3 distributions 120
+directions 10 7
+matrices 0 survivors 0
+classes 4 distributions 16
+directions 23 32
+matrices 1785 survivors 0

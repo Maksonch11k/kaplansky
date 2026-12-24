@@ -1,0 +1,185 @@
+{
+  "platform": "linux",
+  "node": "v24.12.0",
+  "plan": {
+    "n": 1000,
+    "m": 1000,
+    "chosen": "64",
+    "retained": 64,
+    "types": 64,
+    "maps": null,
+    "ordered": null,
+    "dense67": true,
+    "tree7": true,
+    "lo": 124875,
+    "hi": 250000
+  },
+  "root": {
+    "tree7": 0,
+    "lo": 124875,
+    "hi": 126829
+  },
+  "rows": [
+    {
+      "steps": 4096,
+      "ms": 322.25,
+      "depth": 104,
+      "profileSteps": 1995,
+      "linkSteps": 1996,
+      "linkMatrices": 1,
+      "pairTests": 105,
+      "byCycle": 1,
+      "byShiftClass": 0,
+      "profile": {
+        "rowMass": 124875,
+        "columnMass": 124875,
+        "rowCut": 250250,
+        "columnCut": 250250,
+        "both": 125250,
+        "rowLinks": [
+          [
+            62562,
+            62562
+          ],
+          [
+            62562,
+            62564
+          ]
+        ],
+        "columnLinks": [
+          [
+            62562,
+            62562
+          ],
+          [
+            62562,
+            62564
+          ]
+        ]
+      },
+      "cursor": "0e579b2f10c97b1e086f55c538dac37e4ed3280300c891132e1b0b3eef42be9c"
+    },
+    {
+      "steps": 8192,
+      "ms": 84.3,
+      "depth": 4200,
+      "profileSteps": 0,
+      "linkSteps": 0,
+      "linkMatrices": 0,
+      "pairTests": 4096,
+      "byCycle": 0,
+      "byShiftClass": 0,
+      "profile": {
+        "rowMass": 124875,
+        "columnMass": 124875,
+        "rowCut": 250250,
+        "columnCut": 250250,
+        "both": 125250,
+        "rowLinks": [
+          [
+            62562,
+            62562
+          ],
+          [
+            62562,
+            62564
+          ]
+        ],
+        "columnLinks": [
+          [
+            62562,
+            62562
+          ],
+          [
+            62562,
+            62564
+          ]
+        ]
+      },
+      "cursor": "27848987bf37f2bb044e4cc26b07b9aa762af195553fa08c7f2936dcf2f081e9"
+    },
+    {
+      "steps": 12288,
+      "ms": 31.79,
+      "depth": 8296,
+      "profileSteps": 0,
+      "linkSteps": 0,
+      "linkMatrices": 0,
+      "pairTests": 4096,
+      "byCycle": 0,
+      "byShiftClass": 0,
+      "profile": {
+        "rowMass": 124875,
+        "columnMass": 124875,
+        "rowCut": 250250,
+        "columnCut": 250250,
+        "both": 125250,
+        "rowLinks": [
+          [
+            62562,
+            62562
+          ],
+          [
+            62562,
+            62564
+          ]
+        ],
+        "columnLinks": [
+          [
+            62562,
+            62562
+          ],
+          [
+            62562,
+            62564
+          ]
+        ]
+      },
+      "cursor": "326d56003c88fbb3eb69060dd0ac09d21789379cfbd8b9485350c76598876c3e"
+    },
+    {
+      "steps": 16384,
+      "ms": 39.33,
+      "depth": 12392,
+      "profileSteps": 0,
+      "linkSteps": 0,
+      "linkMatrices": 0,
+      "pairTests": 4096,
+      "byCycle": 0,
+      "byShiftClass": 0,
+      "profile": {
+        "rowMass": 124875,
+        "columnMass": 124875,
+        "rowCut": 250250,
+        "columnCut": 250250,
+        "both": 125250,
+        "rowLinks": [
+          [
+            62562,
+            62562
+          ],
+          [
+            62562,
+            62564
+          ]
+        ],
+        "columnLinks": [
+          [
+            62562,
+            62562
+          ],
+          [
+            62562,
+            62564
+          ]
+        ]
+      },
+      "cursor": "95e0d6f4973608a35777fe468247651ba420ab3203fb69f11dc08211ced3a121"
+    }
+  ],
+  "resume": {
+    "steps": 512,
+    "matched": true,
+    "hash": "97991f80fddaa88821699ae52f22c3b81ebea001c4e97ea0ece980bd7a95f974"
+  }
+}

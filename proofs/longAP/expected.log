@@ -1,0 +1,140 @@
+case 3 2 7
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 1 vis 17 survivors 4
+4 count 5 vis 161 survivors 3
+5 count 8 vis 623 survivors 29
+6 count 23 vis 5624 survivors 142
+7 count 60 vis 42011 survivors 223
+6 2 tXtttX XTxxT XttxTT tXttXTx | 0:6 3:1 4:12 7:3 8:0 10:2
+3 4 0 0
+4 3 0 0
+5 29 0 0
+6 142 0 1
+7 223 0 0
+case 4 1 7
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 0 vis 0 survivors 0
+5 count 1 vis 48 survivors 0
+6 count 0 vis 0 survivors 0
+7 count 55 vis 9027 survivors 8
+7 8 0 0
+case 4 2 6
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 2 vis 76 survivors 4
+5 count 0 vis 0 survivors 0
+6 count 33 vis 3842 survivors 36
+4 4 0 0
+6 36 0 0
+case 4 3 5
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 1 vis 29 survivors 12
+4 count 0 vis 0 survivors 0
+5 count 21 vis 2640 survivors 135
+3 12 0 0
+5 135 0 0
+case 5 2 7
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 2 vis 76 survivors 4
+5 count 1 vis 113 survivors 4
+6 count 13 vis 2159 survivors 37
+7 count 102 vis 26874 survivors 53
+4 4 0 0
+5 4 0 0
+6 37 0 0
+7 53 0 0
+case 6 1 7
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 0 vis 0 survivors 0
+5 count 0 vis 0 survivors 0
+6 count 0 vis 0 survivors 0
+7 count 1 vis 257 survivors 0
+case 6 2 6
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 2 vis 76 survivors 4
+5 count 0 vis 0 survivors 0
+6 count 14 vis 2297 survivors 39
+4 4 0 0
+6 39 0 0
+case 6 3 5
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 0 vis 0 survivors 0
+5 count 1 vis 246 survivors 24
+5 24 0 0
+case 7 2 7
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 2 vis 76 survivors 4
+5 count 0 vis 0 survivors 0
+6 count 15 vis 2430 survivors 40
+7 count 1 vis 513 survivors 4
+4 4 0 0
+6 40 0 0
+7 4 0 0
+case 8 1 7
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 0 vis 0 survivors 0
+5 count 0 vis 0 survivors 0
+6 count 0 vis 0 survivors 0
+7 count 0 vis 0 survivors 0
+case 8 2 6
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 2 vis 76 survivors 4
+5 count 0 vis 0 survivors 0
+6 count 16 vis 2559 survivors 41
+4 4 0 0
+6 41 0 0
+case 8 3 5
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 0 vis 0 survivors 0
+5 count 0 vis 0 survivors 0
+case 9 2 7
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 2 vis 76 survivors 4
+5 count 0 vis 0 survivors 0
+6 count 17 vis 2692 survivors 42
+7 count 0 vis 0 survivors 0
+4 4 0 0
+6 42 0 0
+5104 connected
+  5104 in
+    23 rem
+  5127 total
+2 |trTR txxR txrX 
+3 |trTR XTxR XTrXrX xRtxtx 
+3 |trTR txrX XTxR XTrXXT 
+3 |trTR txrX rXrXXT txtxxR 
+3 |trTR txxR xRtx txtxrX 
+3 |trTR txxR xRtx xRxRXT 
+3 |trTR txxR xRxRXT txtxrX 
+3 |trTR xRtx xRxRXT txtxrX 
+4 |trTR XrxT rtRT tXrX XtxR XtrTxT XtxR 
+4 |trTR XrxT rtRT ttxx XtxR XtrTxT XtxR 
+4 |trTR XtrX XrXT txtX xRXtxx XrXT 
+4 |trTR rtRT tXrx XTxR XTrXTT XTxR tXTrtx 
+4 |trTR txtX txxR txrtRX xtxtxRXT txxR 
+4 |trTR txtX xRtx txRtrX xRXtxrXT xRXrXrXT 
+4 |trTR txtX xtxR txxxRX txrtRX xtxR 
+4 |trTR txxR txrX txtrTX xtXtxTXT txttxxTX 

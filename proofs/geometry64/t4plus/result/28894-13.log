@@ -1,0 +1,35 @@
+paths 155663 nodes 1475490
+progress 1000000 1936 0 12 17.3335
+progress 2000000 3102 0 10 38.6877
+alt 95834 good 21108 fail 0
+k 6 L 30 aut 72 tested 2931355 left 0 cpu 63.2599 cores 3886 done 1
+1 1 canon 1 pass 1 group 0 shift 0 repeat 0 HLT 0
+2 5 canon 4 pass 4 group 0 shift 0 repeat 0 HLT 0
+3 29 canon 9 pass 9 group 0 shift 0 repeat 0 HLT 0
+4 132 canon 109 pass 109 group 0 shift 0 repeat 0 HLT 0
+5 1363 canon 963 pass 957 group 6 shift 0 repeat 0 HLT 0
+6 9132 canon 4668 pass 4557 group 69 shift 38 repeat 0 HLT 4
+7 54684 canon 23219 pass 23203 group 16 shift 0 repeat 0 HLT 0
+8 4587 canon 2983 pass 2778 group 145 shift 8 repeat 0 HLT 52
+9 20060 canon 12920 pass 3886 group 1724 shift 35 repeat 0 HLT 7275
+10 153882 canon 153882 pass 76699 group 1032 shift 5 repeat 0 HLT 75374
+11 995315 canon 995315 pass 11651 group 9337 shift 34 repeat 0 HLT 974163
+12 107708 canon 107708 pass 79781 group 2585 shift 9 repeat 0 HLT 22543
+13 1067032 canon 1067032 pass 14736 group 26710 shift 55 repeat 0 HLT 1023242
+14 221027 canon 221027 pass 27745 group 13810 shift 0 repeat 0 HLT 177575
+15 207468 canon 207468 pass 14214 group 14520 shift 2 repeat 0 HLT 178373
+16 99035 canon 99035 pass 3164 group 7510 shift 0 repeat 0 HLT 88254
+17 25423 canon 25423 pass 540 group 1944 shift 0 repeat 0 HLT 22912
+18 5128 canon 5128 pass 428 group 941 shift 0 repeat 0 HLT 3744
+19 2337 canon 2337 pass 257 group 257 shift 0 repeat 0 HLT 1805
+20 1956 canon 1956 pass 15 group 484 shift 0 repeat 0 HLT 1457
+21 155 canon 155 pass 1 group 25 shift 0 repeat 0 HLT 129
+22 4 canon 4 pass 3 group 1 shift 0 repeat 0 HLT 0
+23 9 canon 9 pass 0 group 0 shift 0 repeat 0 HLT 9
+24 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+25 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+26 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+27 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+28 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+29 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+30 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0

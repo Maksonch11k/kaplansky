@@ -1,0 +1,34 @@
+--- a/jobs.cjs
++++ b/jobs.cjs
+@@ -426,6 +426,7 @@
+         w.lessonId=lesson.id
+         a.teaching=w
+       }
++      w.dispatched=performance.now()
+       w.worker.postMessage({tasks,delta,clauses,blocks,lesson,splitSoon,reduce:!!(this.reduction?.requested&&!this.reduction.error&&!this.reduction.blocked)})
+     }
+     // A long packet may hold roots or a splittable DFS suffix when a
+@@ -458,7 +459,7 @@
+   }
+   deferCheckpoint(){
+     const a=this.active
+-    const buffer=a.buffer??={candidates:[],saved:[],proofs:[],rules:[],usage:new Map(),pending:new Set(),slices:0}
++    const buffer=a.buffer??={candidates:[],saved:[],proofs:[],rules:[],usage:new Map(),pending:new Set(),slices:0,began:performance.now()}
+     if(!a.flush)a.flush=setTimeout(()=>{if(this.active===a)this.checkpoint()},400)
+     return buffer
+   }
+@@ -496,7 +497,13 @@
+     if(this.active!==a)return
+     if(a.buffer){
+       // Candidate export reads SQLite directly. Never defer its visibility.
+-      if(!this.store.bank||candidates.length||buffer.slices>=512||
++      // Two near-synchronous packet rounds fit the checkpoint interval.
++      // When all search lanes have just refilled, overlap the save with
++      // their work. Keep the original deadline and forced saves unchanged.
++      const now=performance.now()
++      const overlap=this.ms>=160&&this.ms<=350&&now-buffer.began>=this.ms*0.8&&
++        a.pool.length===a.r.workers&&a.pool.every(lane=>lane.task!==null&&now-lane.dispatched<=this.ms/3)
++      if(overlap||!this.store.bank||candidates.length||buffer.slices>=512||
+          saved.length+rules.length+usage.size>=4096||pending.size>=16384)this.commit()
+     }
+     if(this.active?.pool.includes(w)&&!w.task){

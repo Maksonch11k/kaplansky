@@ -1,0 +1,97 @@
+{
+  "platform": "linux",
+  "node": "v24.12.0",
+  "plan": {
+    "n": 1000,
+    "m": 1000,
+    "chosen": "64",
+    "retained": 64,
+    "types": 64,
+    "maps": null,
+    "ordered": null,
+    "dense67": true,
+    "tree7": true,
+    "lo": 124875,
+    "hi": 250000
+  },
+  "root": {
+    "tree7": 0,
+    "lo": 124875,
+    "hi": 126829
+  },
+  "rows": [
+    {
+      "steps": 4096,
+      "ms": 122.28,
+      "depth": 2100,
+      "profileSteps": 1995,
+      "pairTests": 2101,
+      "byCycle": 1,
+      "byShiftClass": 0,
+      "profile": {
+        "rowMass": 124875,
+        "columnMass": 124875,
+        "rowCut": 250250,
+        "columnCut": 250250,
+        "both": 125250
+      },
+      "cursor": "6a8b7ea4abf1cb67f25da7f5e73346576b1538d9dc2d921a6627c7f9eb83e16a"
+    },
+    {
+      "steps": 8192,
+      "ms": 192.57,
+      "depth": 5860,
+      "profileSteps": 0,
+      "pairTests": 4096,
+      "byCycle": 0,
+      "byShiftClass": 336,
+      "profile": {
+        "rowMass": 124875,
+        "columnMass": 124875,
+        "rowCut": 250250,
+        "columnCut": 250250,
+        "both": 125250
+      },
+      "cursor": "788372b71d519bfc328dae444914b04f559d98a281f0547cf4bb0129b1de82ee"
+    },
+    {
+      "steps": 12288,
+      "ms": 200.3,
+      "depth": 9956,
+      "profileSteps": 0,
+      "pairTests": 4096,
+      "byCycle": 0,
+      "byShiftClass": 0,
+      "profile": {
+        "rowMass": 124875,
+        "columnMass": 124875,
+        "rowCut": 250250,
+        "columnCut": 250250,
+        "both": 125250
+      },
+      "cursor": "35c86caf77059502abff21b86426a5b1c12b62f9ecba2af8c6d0e2299a8d2511"
+    },
+    {
+      "steps": 16384,
+      "ms": 205.69,
+      "depth": 14052,
+      "profileSteps": 0,
+      "pairTests": 4096,
+      "byCycle": 0,
+      "byShiftClass": 0,
+      "profile": {
+        "rowMass": 124875,
+        "columnMass": 124875,
+        "rowCut": 250250,
+        "columnCut": 250250,
+        "both": 125250
+      },
+      "cursor": "e2700028729a860e79cbad2e8259c40e4ad94b45776f08dbb7ada0e8a2ebf1e8"
+    }
+  ],
+  "resume": {
+    "steps": 512,
+    "matched": true,
+    "hash": "f0f89518c0ae615f5bb5c063ea794c083117ab517e6fb3b2c39e33059d2a3b57"
+  }
+}

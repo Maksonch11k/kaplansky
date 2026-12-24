@@ -1,0 +1,68 @@
+--- a/native/tail_cosets.hpp
++++ b/native/tail_cosets.hpp
+@@ -5,6 +5,9 @@
+ #include <cstdlib>
+ #include <type_traits>
+ #include <vector>
++#if defined(__SSE2__)
++#include <emmintrin.h>
++#endif
+ 
+ namespace kap {
+ // Low-rank HLT. Entries are a coset number in the low bits and a
+@@ -48,12 +51,35 @@
+             V c=std::min(a,b);
+             a=std::max(a,b);b=c;
+             F[a]=b|e;
+-            for(int s=0;s<Degree;s++){
++            // Merge four transitions in parallel. The lower row keeps
++            // every occupied slot. A conflict is queued only if both
++            // slots are defined, in exactly the original order.
++#if defined(__SSE2__)
++            const auto left=_mm_loadu_si128((const __m128i*)T[a]);
++            const auto right=_mm_loadu_si128((const __m128i*)T[b]);
++            const auto nol=_mm_cmpeq_epi32(left,_mm_setzero_si128());
++            const auto nor=_mm_cmpeq_epi32(right,_mm_setzero_si128());
++            const auto adjusted=_mm_sub_epi32(left,_mm_set1_epi32(e));
++            const auto take=_mm_andnot_si128(nol,nor);
++            const auto filled=_mm_or_si128(right,_mm_and_si128(take,adjusted));
++            _mm_storeu_si128((__m128i*)T[b],filled);
++            const auto lo=_mm_unpacklo_epi32(adjusted,right);
++            const auto hi=_mm_unpackhi_epi32(adjusted,right);
++            unsigned bits=15^_mm_movemask_ps(_mm_castsi128_ps(_mm_or_si128(nol,nor)));
++            _mm_storel_epi64((__m128i*)&stack[count],lo);count+=bits&1;
++            _mm_storel_epi64((__m128i*)&stack[count],_mm_srli_si128(lo,8));count+=(bits>>1)&1;
++            _mm_storel_epi64((__m128i*)&stack[count],hi);count+=(bits>>2)&1;
++            _mm_storel_epi64((__m128i*)&stack[count],_mm_srli_si128(hi,8));count+=bits>>3;
++            constexpr int first=4;
++#else
++            constexpr int first=0;
++#endif
++            for(int s=first;s<Degree;s++){
+                 V w=T[a][s];
+-                if(!w)continue;
+                 V h=T[b][s];
+-                if(!h)T[b][s]=w-e;
+-                else stack[count++]={w-e,h};
++                T[b][s]=h|((w-e)&-V((w!=0)&(h==0)));
++                stack[count]={w-e,h};
++                count+=int(w!=0)&int(h!=0);
+             }
+         }while(count);
+         return false;
+@@ -80,9 +106,13 @@
+         x&=mask;y&=mask;
+         if(Full){
+             if(n+(hi-lo)-1>limit)return -1;
+-            while(hi-lo>=2){
++            while(hi-lo>=2&&x==y){
+                 int s=*lo++,t=unit();
+-                put(x,s,t,0);if(x==y && s==(hi[-1]^1)){--hi;y=t;}x=t;
++                put(x,s,t,0);if(s==(hi[-1]^1)){--hi;y=t;}x=t;
++            }
++            // Once the ends differ, every new row is above y.
++            while(hi-lo>=2){
++                int s=*lo++,t=unit();put(x,s,t,0);x=t;
+             }
+         }
+         if(hi==lo)return x==y?d!=0:join(x,y,d);

@@ -1,0 +1,20 @@
+--- a/native/addon.cpp
++++ b/native/addon.cpp
+@@ -32,6 +32,7 @@
+ #include "p12564.hpp"
+ #include "p43764.hpp"
+ #include "p51164.hpp"
++#include "arc64.hpp"
+ #include "joint64.hpp"
+ #include "differences.hpp"
+ #if defined(_WIN32)
+--- a/native/walk.hpp
++++ b/native/walk.hpp
+@@ -436,6 +436,7 @@
+            (n==7&&m==10&&(kap::P43764::hit(test.rows(),n,m)||kap::P51164::hit(test.rows(),n,m)))){
+             fullWidth=m;wide=0;return true;
+         }
++        if(n==6&&m==12&&kap::Arc64::hit(test.rows(),n,test.columns(),k,m)){fullWidth=m;wide=0;return true;}
+         if(kap::ShiftTest::reject(n,m,k,test)){fullWidth=m;wide=0;return true;}
+         if(!kap::ShiftTest::left(n,m,k,test))return false;
+         // For the left-hand criterion, parity can depend on width.

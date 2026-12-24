@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Перебор диаграмм · Kaplansky Turbo 7.4.0</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2341dfc1'/%3E%3Cpath fill='none' stroke='%230c1825' stroke-width='3' d='M9 7v18m15-18L9 18m6-4 9 11'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <rect width="38" height="38" rx="11" fill="currentColor"/>
+        <path d="M11 8v22m16-22L11 21m7-5 10 14" stroke="#092422" stroke-width="3.6" stroke-linejoin="round"/>
+        <circle cx="27" cy="8" r="2.5" fill="#092422"/>
+      </svg>
+      <span>Kaplansky <b>Turbo 7.4.0</b></span>
+    </div>
+    <div class="head-actions">
+      <span class="online" id="online" role="status">Подключение</span>
+      <button type="button" class="plain" id="help"><i data-icon="help"></i>Справка</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="page-title">
+    <h1>Перебор диаграмм</h1>
+    <div class="sync">
+      <span id="updated"></span>
+      <button type="button" class="icon" id="refresh" title="Обновить данные" aria-label="Обновить данные"><i data-icon="refresh"></i></button>
+    </div>
+  </div>
+  <noscript>Для запуска и управления перебором включите JavaScript в браузере.</noscript>
+  <div class="alert" role="alert" hidden id="offline"></div>
+  <div class="alert" role="alert" hidden id="warning"></div>
+  <div class="alert error" role="alert" hidden id="error"></div>
+  <section class="card branches" id="branches" aria-labelledby="branchTitle" hidden>
+    <div class="history-head branch-head">
+      <h2 id="branchTitle"><i data-icon="branch"></i>Прогресс по ветвям <span class="count" id="branchSize"></span></h2>
+      <div class="branch-tools">
+        <span class="hint" id="branchCount"></span>
+        <button type="button" class="plain link" id="pending" aria-pressed="false" hidden>Скрыть готовые</button>
+      </div>
+    </div>
+    <div id="timeline" class="branch-main">
+      <span><b id="branchBusy"></b> воркеров</span>
+      <span><b id="branchTests"></b> проверок</span>
+      <span><b id="branchSpeed"></b> проверок/с</span>
+      <button type="button" class="plain link" id="toControl">Управление ↓</button>
+    </div>
+    <div class="branch-scroll" id="branchScroll" role="region" aria-label="Ход перебора по ветвям" tabindex="0">
+      <table aria-labelledby="branchTitle" aria-describedby="trackHelp">
+        <thead><tr>
+          <th scope="col">Ветвь</th><th scope="col">Состояние</th><th id="progressColumn" scope="col">Прогресс</th>
+          <th id="fractionColumn" scope="col">Готово частей</th><th scope="col">Воркеры</th>
+          <th scope="col">Проверки</th><th scope="col">Осталось ≈</th>
+        </tr></thead>
+        <tbody id="trackRows"></tbody>
+      </table>
+    </div>
+    <div class="branch-foot hint">
+      <p id="trackHelp">Процент показывает долю дерева при равном весе вариантов. Тяжёлые части могут занять большую часть времени. Число частей растёт при разделении работы. Прогноз появится при устойчивой скорости.</p>
+      <p id="sectionHelp" hidden>Участок показывает перебор после первых закреплённых решений. Когда меняется участок или его масштаб, его процент может уменьшиться. «Вся ветвь» включает блоки, связи и пары. Это доля дерева, по ней нельзя судить об оставшемся времени. Число готовых частей видно при раскрытии строки.</p>
+      <p id="legacyTests" hidden></p>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="card setup" aria-labelledby="setupTitle">
+      <h2 id="setupTitle"><i data-icon="settings"></i>Новый запуск</h2>
+      <form id="form">
+        <div class="dims">
+          <label>Строки <em>n</em>
+            <input id="n" type="number" min="1" value="6" required inputmode="numeric">
+          </label>
+          <button type="button" id="swap" class="icon" aria-label="Поменять строки и столбцы местами" title="Поменять местами"><i data-icon="swap"></i></button>
+          <label>Столбцы <em>m</em>
+            <input id="m" type="number" min="1" value="10" required inputmode="numeric">
+          </label>
+        </div>
+        <div class="shortcuts" aria-label="Быстрый выбор размера">
+          <button type="button" data-size="4,4">4 × 4</button>
+          <button type="button" data-size="6,10">6 × 10</button>
+          <button type="button" data-size="7,10">7 × 10</button>
+          <button type="button" data-size="8,10">8 × 10</button>
+          <button type="button" data-size="10,10">10 × 10</button>
+          <button type="button" data-size="10,12">10 × 12</button>
+          <button type="button" data-size="12,12">12 × 12</button>
+          <button type="button" data-size="40,40">40 × 40</button>
+          <button type="button" data-size="1000,1000">1000 × 1000</button>
+        </div>
+        <div class="workers-label"><label for="workers">Лимит воркеров</label><span id="cpuLimit"></span></div>
+        <div class="stepper">
+          <button type="button" class="icon" aria-label="Уменьшить число воркеров" id="less"><i data-icon="minus"></i></button>
+          <input type="number" min="1" required inputmode="numeric" id="workers" value="1" aria-describedby="cpuLimit">
+          <button type="button" class="icon" aria-label="Увеличить число воркеров" id="more"><i data-icon="plus"></i></button>
+        </div>
+        <div class="min-threads" id="reduceControl" hidden>
+          <div class="workers-label"><label for="minWorkers">Ядер на сокращение запретов</label></div>
+          <div class="min-row">
+            <input id="minWorkers" type="number" value="0" min="0" step="1" inputmode="numeric" aria-describedby="minHelp">
+            <button type="button" class="plain link" id="minApply">Применить</button>
+          </div>
+          <p class="hint" id="minHelp"></p>
+        </div>
+        <div class="form-meta">
+          <div class="preflight" id="preflight" aria-live="polite"></div>
+          <p id="validation" class="warn" role="alert" hidden></p>
+          <button type="submit" class="primary" id="start" disabled><i data-icon="play"></i>Запустить перебор</button>
+          <button type="button" id="cycleStart" aria-describedby="cycleHint" hidden>По циклам</button>
+          <p id="cycleHint" class="hint" hidden></p>
+          <div class="cycle-result" id="cycleResult" hidden>
+            <div role="status" id="cycleStatus"></div>
+            <div class="cycle-tools">
+              <span id="cycleTime"></span>
+              <button type="button" class="plain link" id="cycleCancel" hidden>Отменить</button>
+              <a class="plain link" id="cycleJson" download hidden>Скачать JSON</a>
+            </div>
+          </div>
+          <button type="button" id="current" class="plain" hidden>Вернуться к активному запуску<i data-icon="arrow"></i></button>
+        </div>
+      </form>
+    </section>
+    <section class="card monitor" aria-labelledby="displayTitle">
+      <div class="monitor-head">
+        <div class="title-line">
+          <h2 id="displayTitle">Диаграмма <span id="size">6 × 10</span></h2>
+          <span class="badge" id="status" role="status">Предпросмотр</span>
+        </div>
+        <div class="commands" id="commands" hidden>
+          <button type="button" data-action="pause" hidden><i data-icon="pause"></i>Пауза</button>
+          <button type="button" data-action="resume" class="primary" hidden><i data-icon="play"></i>Продолжить</button>
+          <button type="button" data-action="stop" class="danger" hidden><i data-icon="stop"></i>Остановить</button>
+          <a id="download" class="icon" title="Скачать результат в JSON" aria-label="Скачать результат в JSON"><i data-icon="download"></i></a>
+        </div>
+      </div>
+      <div class="run-sub" id="runSub" hidden>
+        <div id="runMeta"></div>
+        <button type="button" class="plain link" id="previewButton">Новый расчёт<i data-icon="arrow"></i></button>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="draft">
+        <div class="draft-body">
+          <div class="matrix-view" id="draftView">
+            <div class="matrix-clip"><div class="matrix" id="previewMatrix" aria-label="Проверка возможных пар клеток" role="group"></div></div>
+            <div id="partnerHint" class="hint"></div>
+          </div>
+          <dl class="estimates">
+            <div><dt>Клеток</dt><dd id="cells">60</dd></div>
+            <div><dt>Пар в диаграмме</dt><dd id="pairs">30</dd></div>
+            <div><dt>Стартовых задач</dt><dd id="total" class="accent">—</dd></div>
+            <div id="beforeRow" hidden><dt>До учёта симметрий строк</dt><dd id="ordered">—</dd></div>
+          </dl>
+        </div>
+        <div class="help-row"><i data-icon="info"></i><span id="estimation">Загружаем оценку числа стартов…</span></div>
+      </div>
+      <div id="live" hidden>
+        <nav class="tabs" aria-label="Результаты запуска">
+          <button type="button" data-tab="summary" aria-pressed="true">Сводка</button>
+          <button type="button" data-tab="diagram" aria-pressed="false">Диаграмма</button>
+          <button type="button" data-tab="details" aria-pressed="false">Статистика</button>
+        </nav>
+        <div id="summary" class="view">
+          <div class="summary-top">
+            <div class="overall">
+              <span class="hint" id="overallLabel" hidden>Покрытие дерева ≈</span>
+              <strong id="percent" class="accent">—</strong>
+            </div>
+            <div class="counter"><span id="progressLabel">Завершено стартов</span><strong id="fraction">—</strong></div>
+          </div>
+          <progress id="progress" max="1" aria-label="Доля завершённых стартовых задач"></progress>
+          <p class="hint" id="progressDetail"></p>
+          <p class="hint" id="reuseHint" hidden></p>
+          <div class="metrics">
+            <dl>
+              <div><dt>Проверок</dt><dd id="tests">—</dd></div>
+              <div><dt>Время работы</dt><dd id="duration">—</dd></div>
+              <div><dt>Занято / лимит воркеров</dt><dd id="activeWorkers">—</dd></div>
+              <div><dt>Открытых спариваний</dt><dd id="openCount">—</dd></div>
+              <div id="etaMetric" hidden><dt>Осталось ≈</dt><dd id="eta">—</dd></div>
+              <div id="recentMetric" hidden><dt>Сейчас, проверок/с</dt><dd id="recentRate">—</dd></div>
+            </dl>
+            <div class="chart">
+              <div>Средняя скорость <span>проверок/с</span></div>
+              <strong id="rate">—</strong>
+              <svg id="trend" viewBox="0 0 280 60" preserveAspectRatio="none" aria-label="Изменение средней скорости за последнюю минуту наблюдений" role="img">
+                <defs><linearGradient id="tint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#35dcc5" stop-opacity=".35"/><stop offset="1" stop-color="#35dcc5" stop-opacity=".02"/></linearGradient></defs>
+                <path d="M0 5H280 M0 30H280 M0 55H280" fill="none" stroke="#273d50" stroke-dasharray="3 4"/>
+                <path id="area" fill="url(#tint)"/>
+                <path id="curve" fill="none" stroke="#43e2c6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div class="hint" id="trendNote"></div>
+            </div>
+          </div>
+        </div>
+        <div id="diagram" class="view" hidden>
+          <div class="diagram-head">
+            <span id="diagramTitle"></span>
+            <select id="sample" aria-label="Показать спаривание" hidden></select>
+          </div>
+          <div class="matrix-clip"><div class="matrix" id="liveMatrix" role="group" aria-label="Спаривание в выбранной диаграмме"></div></div>
+          <p class="hint" id="pairHint" aria-live="polite"></p>
+        </div>
+        <dl id="details" class="detail-grid view" hidden></dl>
+      </div>
+    </section>
+  </div>
+  <section class="card history" id="memoryCard" aria-labelledby="memoryTitle" hidden>
+    <div class="history-head">
+      <h2 id="memoryTitle">Общая база знаний</h2>
+      <a class="plain link" href="/api/experience" download="kaplansky-turbo6-report.json">Скачать отчёт</a>
+    </div>
+    <dl class="knowledge">
+      <div><dt>Систем уравнений</dt><dd id="factTotal"></dd></div>
+      <div><dt>Запретов на пары</dt><dd id="factPairs"></dd></div>
+      <div><dt>Обобщений</dt><dd id="factGeneral"></dd></div>
+      <div><dt>Применений</dt><dd id="factUses"></dd></div>
+      <div><dt>Из других размеров</dt><dd id="factAcross"></dd></div>
+    </dl>
+    <div id="minPanel" hidden>
+      <h3>Фоновое сокращение</h3>
+      <p class="hint" id="minStatus"></p>
+      <dl class="knowledge">
+        <div><dt>Проверено наборов</dt><dd id="minChecked"></dd></div>
+        <div><dt>Убрано посылок</dt><dd id="minRemoved"></dd></div>
+        <div><dt>Новых правил</dt><dd id="minAdded"></dd></div>
+        <div><dt>Выведено из поиска</dt><dd id="minHidden"></dd></div>
+        <div><dt>В очереди конфликтов</dt><dd id="minPending"></dd></div>
+      </dl>
+      <p class="hint" id="minProgress"></p>
+    </div>
+    <p class="hint" id="ramInfo"></p>
+    <p class="hint" id="factHelp"></p>
+  </section>
+  <section class="card history" aria-labelledby="historyTitle">
+    <div class="history-head">
+      <h2 id="historyTitle"><i data-icon="history"></i>История запусков <span class="count" id="runCount"></span></h2>
+      <button type="button" class="plain link" id="showAll" hidden>Показать все</button>
+    </div>
+    <div class="no-results" id="emptyHistory">Получаем список запусков…</div>
+    <div id="table" hidden>
+      <table>
+        <thead><tr><th>Размер</th><th>Статус</th><th>Начало</th><th>Стартов готово</th><th>Проверок</th><th>Время</th><th><span class="sr">Выбрать</span></th></tr></thead>
+        <tbody id="historyRows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="dialog-head"><h2 id="guideTitle">Как работает перебор</h2><button class="icon" type="button" data-close aria-label="Закрыть"><i data-icon="close"></i></button></div>
+  <p>Выберите число строк и столбцов. В групповой алгебре над полем из двух элементов каждое произведение в нулевой сумме встречается чётное число раз. Поэтому клетки можно разбить на пары.</p>
+  <h3>Стартовые задачи</h3>
+  <p>Для всех размеров обычный перебор строит два дерева блоков, по строкам и столбцам. Для каждого блока известны число внутренних пар и количество выходов. Каждое деление уточняет число связей с каждым соседним блоком до отдельных строк и столбцов. Затем движок подбирает пары клеток с учётом обеих таблиц.</p>
+  <p>В «Статистике» показаны связи между подблоками двух половин. Первая половина A делится на A₁ и A₂, вторая B на B₁ и B₂. Для 10×10 каждая пятёрка делится на три и два столбца. Стартовая задача охватывает диапазон числа внутренних пар. Число задач не даёт оценки времени поиска.</p>
+  <h3>Что означает прогресс</h3>
+  <p>Счётчик стартов показывает, сколько задач полностью закрыто. Общий прогресс учитывает и выполненную часть открытых ветвей. Каждый старт получает равный вес, а на каждой развилке его доля поровну распределяется между вариантами. Трудоёмкость вариантов различается, поэтому оставшееся время указано приблизительно.</p>
+  <p>В иерархическом режиме учитываются выбор размеров блоков по числу внутренних пар, распределение связей с соседями и выбор клеток в пределах оставшихся связей. Отсечённые варианты засчитываются сразу. Запись 2,5·10⁻⁶ % означает 0,0000025 %. Текущий участок относится к поддереву после указанных пар. Для разделённой ветви показан участок первой незавершённой части.</p>
+  <p>При большом числе стартов строки таблицы объединяют их в диапазоны. Решатель может разделить одну ветвь на несколько частей, чтобы занять свободных воркеров. Выбранное число воркеров задаёт верхнюю границу. Если работы мало, часть воркеров останется свободной.</p>
+  <h3>Общая база знаний</h3>
+  <p>«По циклам» запускает отдельный полный расчёт с нуля для 3 × 4…42 с чётной второй стороной и для 4 × 14 или 4 × 15. Стороны можно менять местами. Расчёт не изменяет обычную очередь. Закрытие вкладки его не останавливает. При отмене или остановке сервера продолжить расчёт нельзя. Скачайте JSON до следующего запуска по циклам или перезапуска сервера.</p>
+  <p>На сокращение запретов выделяются отдельные рабочие потоки. Задайте число перед запуском или нажмите «Применить», чтобы изменить его независимо от перебора. При паузе перебора сокращение продолжается. Ноль выключает фоновые потоки и сохраняет локальное обучение.</p>
+  <p>Короткое правило заменяет длинное после проверки доказательства и области действия. История замен остаётся на диске. Общее число сохранённых записей включает заменённые. На одном логическом ядре может работать только один поток одновременно.</p>
+  <p>На сервере Turbo 7.4.0 доказанные запреты сохраняются между запусками. Обобщение получает собственную проверку. Счётчик применений учитывает успешные обращения к базе. Одно применение может заменить короткую проверку или исключить продолжение ветви. По числу применений нельзя определить выигрыш в секундах.</p>
+  <p>Отчёт содержит показатели расчётов, общую статистику и примеры наиболее полезных правил. Для продолжения накопления знаний используйте ту же папку базы.</p>
+  <h3>Повторные проверки</h3>
+  <p>Если система групповых соотношений уже встречалась, решатель использует сохранённый результат. В статистике видно, сколько проверок взято из расчётов других размеров. Эти числа относятся к проверкам внутри ветвей. Отдельно учитываются повторы без вывода. Такие проверки пропускаются, а перебор продолжается.</p>
+  <p>Завершённый результат можно взять при совпадении размеров или после их перестановки. Для других размеров программа проверяет условия делимости и переноса целых ветвей. Вкладка «Статистика» указывает источник.</p>
+  <h3>Как понимать результат</h3>
+  <p>Открытое спаривание прошло текущие проверки. Для контрпримера ещё нужно подтвердить его реализуемость в группе без кручения. При исключении всех вариантов вывод зависит от корректности алгоритма и его реализации.</p>
+  <button class="primary" type="button" data-close>Понятно</button>
+</dialog>
+<dialog id="stopDialog" aria-labelledby="stopTitle">
+  <div class="dialog-head"><h2 id="stopTitle">Остановить перебор?</h2><button class="icon" type="button" data-close aria-label="Закрыть"><i data-icon="close"></i></button></div>
+  <p id="stopText"></p>
+  <div class="commands"><button type="button" data-close>Отмена</button><button type="button" class="danger" id="confirmStop">Остановить</button></div>
+</dialog>
+</body>
+</html>

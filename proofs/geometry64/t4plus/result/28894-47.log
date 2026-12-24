@@ -1,0 +1,36 @@
+paths 155663 nodes 1475490
+progress 1000000 2199 0 9 12.7457
+progress 2000000 3223 0 10 33.0604
+progress 3000000 3860 0 12 60.0382
+alt 111206 good 26752 fail 0
+k 6 L 30 aut 72 tested 3110042 left 0 cpu 61.5073 cores 3966 done 1
+1 1 canon 1 pass 1 group 0 shift 0 repeat 0 HLT 0
+2 5 canon 4 pass 4 group 0 shift 0 repeat 0 HLT 0
+3 29 canon 9 pass 9 group 0 shift 0 repeat 0 HLT 0
+4 132 canon 109 pass 109 group 0 shift 0 repeat 0 HLT 0
+5 1363 canon 963 pass 957 group 6 shift 0 repeat 0 HLT 0
+6 9132 canon 4668 pass 4557 group 69 shift 38 repeat 0 HLT 4
+7 54684 canon 23219 pass 23203 group 16 shift 0 repeat 0 HLT 0
+8 4555 canon 2979 pass 2826 group 94 shift 9 repeat 0 HLT 50
+9 20490 canon 13357 pass 3966 group 1821 shift 45 repeat 0 HLT 7525
+10 158372 canon 158372 pass 79500 group 720 shift 0 repeat 0 HLT 77423
+11 1030088 canon 1030088 pass 12985 group 6694 shift 11 repeat 0 HLT 1010281
+12 122289 canon 122289 pass 94574 group 1177 shift 1 repeat 0 HLT 23665
+13 1303156 canon 1303156 pass 14873 group 23999 shift 26 repeat 0 HLT 1261364
+14 226010 canon 226010 pass 25768 group 8151 shift 3 repeat 0 HLT 189145
+15 177563 canon 177563 pass 5364 group 7858 shift 0 repeat 0 HLT 164182
+16 38859 canon 38859 pass 881 group 1739 shift 0 repeat 0 HLT 36224
+17 6676 canon 6676 pass 83 group 146 shift 0 repeat 0 HLT 6430
+18 825 canon 825 pass 109 group 52 shift 0 repeat 0 HLT 653
+19 611 canon 611 pass 34 group 9 shift 0 repeat 0 HLT 566
+20 254 canon 254 pass 3 group 1 shift 0 repeat 0 HLT 250
+21 30 canon 30 pass 0 group 0 shift 0 repeat 0 HLT 30
+22 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+23 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+24 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+25 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+26 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+27 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+28 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+29 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+30 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0

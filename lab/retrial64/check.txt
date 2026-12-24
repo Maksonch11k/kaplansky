@@ -1,0 +1,2 @@
+rank=2 cases=50000 affirmative=38356 identical transitions and parents
+rank=3 cases=50000 affirmative=24033 identical transitions and parents

@@ -1,0 +1,9 @@
+{"version":"5.2.0","round":0,"n":3,"m":40,"workers":2,"ms":6665.418000000001,"nodes":1254357,"saved":4795,"hits":1,"commits":58,"times":[4834,6665]}
+{"version":"5.4.0","round":0,"n":3,"m":40,"workers":2,"ms":2703.675699999999,"nodes":56174,"saved":336,"hits":1,"commits":23,"times":[1379,2704]}
+{"version":"5.5.0","round":0,"n":3,"m":40,"workers":2,"ms":2311.7901999999995,"nodes":51513,"saved":331,"hits":0,"commits":21,"times":[1122,2312]}
+{"version":"5.4.0","round":1,"n":3,"m":40,"workers":2,"ms":2751.2217,"nodes":56130,"saved":325,"hits":1,"commits":23,"times":[1358,2751]}
+{"version":"5.5.0","round":1,"n":3,"m":40,"workers":2,"ms":2499.8163999999997,"nodes":51495,"saved":327,"hits":0,"commits":21,"times":[1164,2500]}
+{"version":"5.2.0","round":1,"n":3,"m":40,"workers":2,"ms":7012.3508,"nodes":1253461,"saved":4793,"hits":1,"commits":58,"times":[5145,7012]}
+{"version":"5.5.0","round":2,"n":3,"m":40,"workers":2,"ms":2276.264500000001,"nodes":51495,"saved":332,"hits":0,"commits":21,"times":[1109,2276]}
+{"version":"5.2.0","round":2,"n":3,"m":40,"workers":2,"ms":6373.357800000002,"nodes":1248074,"saved":4728,"hits":1,"commits":56,"times":[4672,6373]}
+{"version":"5.4.0","round":2,"n":3,"m":40,"workers":2,"ms":2728.4739000000045,"nodes":56145,"saved":332,"hits":1,"commits":23,"times":[1364,2728]}

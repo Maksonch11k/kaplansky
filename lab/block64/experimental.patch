@@ -1,0 +1,74 @@
+--- a/native/map_state.hpp
++++ b/native/map_state.hpp
+@@ -193,14 +193,18 @@
+     // vertex has degree >=4 by the bound 6 (9) on its complement.
+     // Test only sets containing the newly added edge. See proofs/quotient/four.
+     bool manyInBlock(int i,int j,int active)const{
+-        if(n!=6||m>12||degree[i]<4||degree[j]<4)return false;
+-        int idx[12],weight[12],size=0;
+-        for(int k=0;k<active;k++)if(k!=i&&k!=j&&degree[k]>=4){
++        int threshold=n==6&&m<=20?4:n==7&&m==10?5:0;
++        if(!threshold||degree[i]<threshold||degree[j]<threshold)return false;
++        int idx[20],weight[20],size=0;
++        for(int k=0;k<active;k++)if(k!=i&&k!=j&&degree[k]>=threshold){
+             idx[size]=k;weight[size++]=links[i*m+k]+links[j*m+k];
+         }
+         const int a=links[i*m+j];
+         for(int u=1;u<size;u++)for(int v=0;v<u;v++){
+             const int s=a+weight[u]+weight[v]+links[idx[u]*m+idx[v]];
++            // For 7x10, a smallest offending four has 12 edges,
++            // each vertex has degree >=5 by the triple bound 7.
++            if(n==7){if(s>=12)return true;continue;}
+             if(s>=10)return true;
+             if(s<7)continue; // a fifth vertex can contribute at most six
+             for(int t=0;t<v;t++)
+--- a/tests/triangle64.cpp
++++ b/tests/triangle64.cpp
+@@ -92,7 +92,7 @@
+         std::shuffle(free.begin(),free.end(),rng);
+         auto verify=[&](int i,int j){
+             bool expected=false;
+-            if(m==12&&deg[i]>=4&&deg[j]>=4){
++            if(m<=20&&deg[i]>=4&&deg[j]>=4){
+                 for(int x=0;x<count;x++)if(x!=i&&x!=j&&deg[x]>=4)
+                 for(int y=0;y<x;y++)if(y!=i&&y!=j&&deg[y]>=4){
+                     int a=link[i][j]+link[i][x]+link[i][y]+link[j][x]+link[j][y]+link[x][y];
+@@ -117,6 +117,38 @@
+         }
+     }
+     assert(denseHits>0);
++    int dense7=0;
++    for(int count:{4,10,12})for(int rep=0;rep<600;rep++){
++        int m=count>10?12:10;
++        kap::MapState s(7,m);
++        int link[12][12]{},deg[12]{};
++        std::vector<std::array<int,4>> hist;
++        std::vector<int> free(count*7);
++        std::iota(free.begin(),free.end(),0);
++        std::shuffle(free.begin(),free.end(),rng);
++        auto verify=[&](int i,int j){
++            bool expected=false;
++            if(m==10&&deg[i]>=5&&deg[j]>=5){
++                for(int x=0;x<count;x++)if(x!=i&&x!=j&&deg[x]>=5)
++                for(int y=0;y<x;y++)if(y!=i&&y!=j&&deg[y]>=5)
++                    expected|=link[i][j]+link[i][x]+link[i][y]+link[j][x]+link[j][y]+link[x][y]>=12;
++            }
++            dense7+=expected;assert(s.manyInBlock(i,j,count)==expected);
++        };
++        for(size_t h=1;h<free.size();h+=2){
++            int i=free[h]/7,p=free[h]%7,j=free[h-1]/7,q=free[h-1]%7;
++            if(i==j||p==q)continue;
++            ++link[i][j];++link[j][i];++deg[i];++deg[j];
++            s.add(i,j,p,q);hist.push_back({i,j,p,q});verify(i,j);
++        }
++        while(!hist.empty()){
++            auto [i,j,p,q]=hist.back();hist.pop_back();
++            verify(i,j);
++            --link[i][j];--link[j][i];--deg[i];--deg[j];
++            s.remove(i,j,p,q);verify(i,j);
++        }
++    }
++    assert(dense7>0);
+     std::mt19937 rnd(7624);
+     int trials=0,hits=0;
+     for(int seed=0;seed<6000;++seed){

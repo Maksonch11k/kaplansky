@@ -1,0 +1,15 @@
+stars-recheck.log prefix 256 wall 98.167s cpu 97.035s startup 0.929s save 1.065s
+unfinished 2 [(240, 426, '3-6x12', 'c3407adf0111cba02a51ffbf5869d191f4b4862de711bf35147b7b668f268087'), (247, 47935, '3-8x8', '2f16d18e267ca621d540cbd546f6d2d86b6127398bd4f34bbbce00ed2b1655d6')]
+size   stars calls joint stopped    nodes    probes    work+save(ms)
+6        64    64    26       1  2784212    916355      34370
+7        64    64    40       0  1664194    862785      24236
+8       128   128   127       1  1147195   2766231      38566
+all     256   256   193       2  5595601   4545371      97172
+stars-joint.log prefix 256 wall 83.876s cpu 82.703s startup 0.819s save 1.171s
+mining starts, calls, eligible, hits, earlier star, transformed, transformed earlier, closures filled, cuts 195 4399107 1198815 153074 53190 89967 44059 65421 301280
+unfinished 1 [(247, 47935, '3-8x8', '2f16d18e267ca621d540cbd546f6d2d86b6127398bd4f34bbbce00ed2b1655d6')]
+size   stars calls joint stopped    nodes    probes    work+save(ms)
+6        64    64    27       0  1993272    925748      27078
+7        64    64    40       0  1290503    827729      20848
+8       128   128   127       1   962440   2645631      35059
+all     256   256   194       1  4246215   4399108      82985

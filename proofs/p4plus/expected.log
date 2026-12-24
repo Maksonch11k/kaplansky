@@ -1,0 +1,90 @@
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 0 vis 0 survivors 0
+5 count 1 vis 48 survivors 0
+6 count 0 vis 0 survivors 0
+7 count 55 vis 9027 survivors 8
+8 count 0 vis 0 survivors 0
+9 count 513 vis 415508 survivors 20
+7 8 0 0
+9 20 0 0
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 0 vis 0 survivors 0
+4 count 2 vis 76 survivors 4
+5 count 0 vis 0 survivors 0
+6 count 33 vis 3842 survivors 36
+7 count 0 vis 0 survivors 0
+8 count 367 vis 331836 survivors 197
+4 4 0 0
+6 36 0 0
+8 197 0 0
+1 count 0 vis 0 survivors 0
+2 count 0 vis 0 survivors 0
+3 count 1 vis 29 survivors 12
+4 count 0 vis 0 survivors 0
+5 count 21 vis 2640 survivors 135
+6 count 0 vis 0 survivors 0
+7 count 211 vis 157273 survivors 1679
+3 12 0 0
+5 135 0 0
+7 1679 0 2
+1 count 0 vis 0 survivors 0
+2 count 1 vis 1 survivors 1
+3 count 0 vis 0 survivors 0
+4 count 10 vis 837 survivors 132
+5 count 0 vis 0 survivors 0
+6 count 99 vis 61106 survivors 3322
+2 1 0 1
+4 132 0 12
+6 3322 0 19
+1 count 1 vis 1 survivors 1
+2 count 0 vis 0 survivors 0
+3 count 2 vis 103 survivors 50
+4 count 0 vis 0 survivors 0
+5 count 47 vis 15154 survivors 3000
+1 1 0 1
+3 50 0 19
+5 3000 0 26
+7 3 tttXX tttXX xtxtxtxTT xtxttttXtxTT | 0:4 4:3 5:9 9:8 10:14 14:13 15:2
+7 3 XtttX tXtxtxtx XtttX tttXX | 0:8 4:13 5:0 9:18 10:4 14:1 15:9
+got 80
+654 triples, 64 passed
+1 38
+2 24
+3 22
+4 38
+5 24
+6 24
+7 24
+8 22
+9 22
+10 22
+11 22
+12 24
+13 22
+14 22
+15 22
+16 24
+17 24
+18 24
+19 38
+20 38
+21 38
+22 38
+23 38
+24 38
+64 24 4528 224 672 28672 0
+e86f9d97422138191c40a8d47e595b4926095ef0bd85b5ed6823ed0dcd1cac99  s1
+883407da2b746d2f87677973cedff834f4a7a58e18af93a0a930672491960644  s2
+a667439b90062d13072a2191d3541fd67b6f8f02b694a2131b777d50c11b52ca  s3
+5da7aca3e7caa6fe07d17f183b8de68bbb68c3493c50314722b850364767f9d7  s4
+b17e389fb5e53c97431f600e724b79a99e3e55d0c8ba4501456a6fc0fcc67fe9  s5
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  r1
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  r2
+93f162f8597763ddd44995f986f5fd6676056cc6c16a35c367b33bb9d785078c  r3
+56739046d0fa2c3eeb1f52697612a2a9f87417fc1b75320a02db0abc285bbc6d  r4
+020eb407833285d47a06f2a094f612b6857a0c7b83586eaa3b2147c2ff14f64c  r5
+e258becb06542d49add90cd09f1f93cae01e22c68cad7e5d539443d7b856570e  joint
+024e539efd737e47053fe8641eeff15b0207d4247809dc8d04abc32a227caf88  colors

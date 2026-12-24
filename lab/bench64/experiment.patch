@@ -1,0 +1,26 @@
+--- a/transfer/maintenance.cjs
++++ b/transfer/maintenance.cjs
+@@ -201,7 +201,7 @@
+       const available=this.bank.pendingCount-(offset?front.rows.length:0)
+       if(available<this.pool.length*4||resources.pressure()!=='ok')return
+       // Only a SELECT. Stopping either wave replays all uncommitted keys.
+-      const rows=this.waiting.all(offset,Math.min(1024,512*this.pool.length))
++      const rows=this.waiting.all(offset,Math.min(this.searching()?256:1024,512*this.pool.length))
+       if(!rows.length)return
+       this.ahead=this.partition({lane:'pending',rows,prefetched:true},this.pool.length)
+     }
+@@ -229,12 +229,12 @@
+     for(let k=0;k<lanes.length;k++){
+       const lane=lanes[this.tick++%lanes.length]
+       const quota=this.batch?Math.min(2048,total*this.batch):
+-        lane==='pending'?Math.min(1024,512*total):
++        lane==='pending'?Math.min(this.searching()?256:1024,512*total):
+         lane==='archive'?Math.min(4096,1024*total):
+         // Reproofs and writes for this lane dominate the coordinator
+         // during a fresh import. Keep other lanes unchanged and restore
+         // bulk scanning automatically while the search is paused.
+-        lane==='scan'?Math.min(this.searching()?384:768,192*total):Math.min(2048,384*total)
++        lane==='scan'?Math.min(this.searching()?96:768,192*total):Math.min(2048,384*total)
+       if(lane==='pending'){
+         const rows=this.waiting.all(0,quota)
+         if(rows.length)return {lane,rows}

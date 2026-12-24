@@ -1,0 +1,6 @@
+{"round": 0, "on": 0, "nodes": 11937, "rules": 0, "calls": 187508, "rows": 108665845, "us": 5504374}
+{"round": 0, "on": 1, "nodes": 11365, "rules": 1361884, "calls": 168580, "rows": 83080637, "us": 5239277}
+{"round": 1, "on": 1, "nodes": 11365, "rules": 1361884, "calls": 168580, "rows": 83080637, "us": 5133565}
+{"round": 1, "on": 0, "nodes": 11937, "rules": 0, "calls": 187508, "rows": 108665845, "us": 5433846}
+{"round": 2, "on": 0, "nodes": 11937, "rules": 0, "calls": 187508, "rows": 108665845, "us": 5493755}
+{"round": 2, "on": 1, "nodes": 11365, "rules": 1361884, "calls": 168580, "rows": 83080637, "us": 4793979}

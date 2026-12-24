@@ -1,0 +1,75 @@
+#include <cassert>
+#include <algorithm>
+#include <iostream>
+using namespace std;
+struct Model {
+ int wordClass[60]{},from[60]{},length[12]{},maxB=0,goal=0;
+ // actual
+};
+struct Slot { int h,side,cat; };
+int main(){
+ long long cnt=0,open=0;
+ for(int n:{7,8})for(int L=2;L<=4;L++){
+   if(n==7&&L==2)continue;
+   Model m{};
+   m.goal=n;m.maxB=L;
+   m.length[0]=m.length[1]=L;
+   m.off[0]=0;m.off[1]=8;
+   for(int i=0;i<2;i++)for(int j=0;j<L;j++){
+     int p=m.off[i]+4+j;
+     m.wordClass[p]=3;m.from[p]=i;
+   }
+   for(int h=1;h<=L;h++){
+     m.off[h+1]=12+4*h;
+     m.length[h+1]=h;
+     for(int s=0;s<4;s++){
+       int p=m.off[h+1]+s;
+       m.wordClass[p]=s&2;m.from[p]=h+1;
+     }
+   }
+   int count=1;
+   for(int i=0;i<L;i++)count*=4*L;
+   for(int j=0;j<count;j++){
+     Slot t[4];int z=j;
+     for(int i=0;i<L;i++){
+       t[i]={z%(4*L)/4+1,z%2,(z/2)%2};
+       z/=4*L;
+     }
+     int mid=1;
+     unsigned score[2]{};
+     for(int rev=0;rev<2;rev++){
+       Slot s[4];copy_n(t,L,s);
+       if(rev){reverse(s,s+L);for(int i=0;i<L;i++)s[i].side=1-s[i].side;}
+       if(L%2&&s[mid].side)continue;
+       if(s[mid].cat)for(int i=0;i<L;i++)s[i].cat=1-s[i].cat;
+       swap(s[0],s[mid]);
+       for(int i=0;i<L;i++)score[rev]=score[rev]*32+s[i].h*4+s[i].side*2+s[i].cat;
+     }
+     unsigned best=max(score[0],score[1]);
+     assert(best>0);
+     ++cnt;
+     for(int mask=0;mask<1<<L;mask++){
+       ++open;
+       for(int i=0;i<L;i++){
+         int p=m.off[t[i].h+1]+t[i].side+2*t[i].cat;
+         m.link[4+i]=m.link[12+i]=(mask>>i)&1?p:-1;
+       }
+       for(int a:{0,1})for(int r:{0,1}){
+         unsigned lo=m.key(a,r);
+         assert(lo<=score[r]);
+         if(mask+1==(1<<L))assert(lo==score[r]);
+       }
+       if(!mask)continue;
+       int k=__builtin_ctz(mask);
+       m.priority=best;
+       assert(m.allowed(2,12+k,m.link[12+k]));
+       if(score[0]==best){
+         m.priority=0;
+         assert(m.allowed(2,m.link[4+k],4+k));
+         assert(m.priority==(mask+1==(1<<L)?best:0));
+       }
+     }
+   }
+ }
+ cout<<cnt<<" complete tuples, "<<open<<" partial tuples"<<endl;
+}

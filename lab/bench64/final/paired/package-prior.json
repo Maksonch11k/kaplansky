@@ -1,0 +1,32 @@
+{
+  "name": "kaplansky-turbo",
+  "version": "6.4.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node start.cjs",
+    "test": "node tests/check.cjs && node tests/accelerated.cjs && node tests/proofs64.cjs && node tests/combined64.cjs && node joint64/test.cjs && node tests/residual.cjs && node tests/coverage.cjs && node tests/moves.cjs && node tests/layers.cjs && node tests/differences.cjs && node engine/test.cjs && node engine/counts.test.cjs && node transfer/test.cjs && node tests/components.cjs && node tests/cycles.cjs && node tests/cycles4.cjs && node tests/bouquet-check.cjs && node --test --test-concurrency=1 tests/resilience.test.cjs tests/supervisor.test.cjs && node tests/invariants.cjs && node tests/v5.cjs && node tests/tail.cjs && node tests/accelerate.cjs && node tests/memory.cjs && node tests/packing.cjs && node tests/direct.cjs && node tests/overlap.cjs && node tests/banks64.cjs && node tests/reprove64.cjs && node tests/square64.cjs && node tests/cycles64.cjs && node tests/webcycles64.cjs && node tests/learning.cjs && node tests/experience.cjs && node tests/ram6.cjs && node tests/read62.cjs && node --expose-gc tests/compact62.cjs && node tests/minimize.cjs && node tests/revisit62.cjs && node tests/background.cjs && node tests/inherit61.cjs && node tests/upgrade62.cjs && node tests/reduction63.cjs && node --test --test-concurrency=1 tests/runtime63.cjs && node tests/algo63.cjs && node offline/test.cjs",
+    "bench": "node lab/speed.cjs",
+    "build": "node build.cjs && node cycles/build.cjs",
+    "cycles": "node cycles/run.cjs"
+  },
+  "compatibleCheckpoints": {
+    "e3023470dad82d26b7596dd8d3080c39bf51448eaabf81fb3405534887215d23": [
+      "24a2529b7614cc3322f2b0fb763f02ad38fdad63fc7e66de1a91eab15234c1d9",
+      "ab026c474803f70ebf29b6a29e16f006914acc1a42daa5d86ab0043a991a8db4",
+      "786699a641cf94de2b498460721eeb6b687e2f2b67893e57d03ab3fde84fd3e7",
+      "951e0ad872437145270f696e1fbeeca59e7307b8917f4cef6d8f0cc5a6e0f6b8",
+      "160e7f3bc9b5e3afeaa9a7e015cfdba5b38ac5f9c80f143ee08bd02f6db3c9ab"
+    ],
+    "b3f9ad62566678c5575365f3c58c0b0fd421f9eecb60fecf8f1f5bdcfe727bb1": [
+      "b59f735be6c57e7776850b157f8d7c9268f4a45e1d69b62c2c21db76ed041827",
+      "fa93d9ba9b4d7bfa91ddc01669992c94292993b80ed4dad9a6758b695023777d",
+      "0e982b7c66ecb824d36e560338b6580f35def0ea11dbd06627e1b30409c236a7",
+      "078656675111c386ba4213593f6d66cc6523a94bacf1cf9ff22599a7253c46ab",
+      "5ac6134a311a2fbdb1a12861e303f1aab57ee2c454f96cd34543a14688daa546"
+    ]
+  }
+}

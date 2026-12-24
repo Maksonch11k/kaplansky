@@ -1,0 +1,115 @@
+--- a/native/joint64.hpp
++++ b/native/joint64.hpp
+@@ -8,17 +8,20 @@
+  Charts charts;
+  EquationCache e2;
+  TrialTable<2,7680> t2;
+- bool prove(const Engine::Basis& a,Word w){
++ bool prove(const Engine::Basis& a,Word w,bool square=false){
+     int count=int(a.words.size());
++    const bool quick=square&&count==1;
+     if(count>=a.r-1&&count<=7&&w.n<=64){
+       bool ok=true;
+       for(auto v:a.words)if(v.n>64)ok=false;
+       if(ok){
+         Word words[8];std::copy_n(a.words.begin(),count,words);words[count]=w;
+-        bool bad=t2.solve<true,true,true>(words,count+1,7680,true);
++        bool bad=t2.solve<true,true,true>(words,count+1,quick?1024:7680,true);
+         if(bad)return true;
+       }
+     }
++    // A missed proof keeps this branch alive for the DFS.
++    if(quick)return false;
+     int g=alt.impose(a,w);
+     if(g==3)g=alt.certificate(true);
+     return g>0;
+--- a/native/residue64.hpp
++++ b/native/residue64.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include "tail.hpp"
++#include <memory>
+ namespace kap {
+ // Place actual columns in a fixed dense alphabet. A mask represents the
+ // unpaired monomials of alpha*beta after cancelling equal products in F2.
+@@ -220,6 +221,34 @@
+     for(int t=0;t<v;t++)buf[l+t]=-b.p[v-1-t];
+     return Engine::root({buf,l+v});
+  }
++ struct Weight { uint64_t x,y; int64_t score; };
++ std::unique_ptr<Weight[]> weights;
++ int64_t pairCost(int i,int j){
++    if(!weights)weights=std::make_unique<Weight[]>(16384);
++    uint64_t x=P[i].code,y=P[j].code;
++    auto& w=weights[(x*0x9e3779b97f4a7c15ull+y*0xbf58476d1ce4e5b9ull)>>50];
++    if(x&&y&&w.x==x&&w.y==y)return w.score;
++    const auto& u=P[i];const auto& v=P[j];
++    int a=u.n,b=v.n;while(a&&b&&u.p[a-1]==v.p[b-1]){--a;--b;}
++    int l=a+b;
++    // Sum the squared lengths of A_q^-1 D and A_q^-1 D^-1 for D=X Y^-1.
++    // These are estimates for ordering only. Never prune by this score.
++    int64_t score=0;
++    for(int q=0;q<n;q++){
++       int z=0;
++       while(z<l&&z<A[q].n&&A[q][z]==((z<a)?u.p[z]:-v.p[l-z-1]))++z;
++       int64_t length=l+A[q].n-2*z;
++       score+=length*length;
++    }
++    for(int p=0;p<n;p++){
++       int z=0;
++       while(z<l&&z<A[p].n&&A[p][z]==((z<b)?v.p[z]:-u.p[l-z-1]))++z;
++       int64_t length=l+A[p].n-2*z;
++       score+=length*length;
++    }
++    if(x&&y)w={x,y,score};
++    return score;
++ }
+  template<class Prove, class Chart>
+  bool explore(int k,U mask,Key key,bool valid,Chart& charts,EquationCache& cache,Prove& prove,U pending=0){
+     if(--budget<0)return false;
+@@ -233,7 +262,9 @@
+     const bool mustOpen=!mask;
+     U pool=mustOpen?pending:mask;
+     // Minimise the sum of lengths of possible fresh columns.
+-    int i=-1,best=0;
++    int i=-1;
++    int64_t best=0;
++    const bool weigh=n==8&&m==8&&!mustOpen&&pending&&!key.a;
+     for(auto u=pool;u;u&=u-1){
+         // A is constant and j is the permanent cell number of P[j].
+         // Overwriting its product invalidates its local score.
+@@ -247,7 +278,11 @@
+                 score+=P[j].n+A[q].n-2*z;
+             }
+         }
+-        if(i<0||score<best){i=j;best=score;}
++        int64_t value=score;
++        if(weigh){
++            for(auto s=pending;s;s&=s-1)value+=128*pairCost(j,low(s));
++        }
++        if(i<0||value<best){i=j;best=value;}
+     }
+     if(mustOpen){pending^=bit(i);++flush;}
+     else mask^=bit(i);
+--- a/native/walk.hpp
++++ b/native/walk.hpp
+@@ -1059,7 +1059,7 @@
+         };
+         bool closed=residue->reject(b,n,m,active,state,proof->charts,proof->e2,30000000,
+             [&](const kap::Engine::Basis &a,kap::Word w,const kap::EquationCache::Key*){
+-                return proof->prove(a,w);
++                return proof->prove(a,w,n==8&&m==8);
+             });
+         jointNodes=int(residue->nodes);jointProbes=int(residue->probes);
+         jointStopped=int(residue->cancelled);
+--- a/joint64/src/proof.cpp
++++ b/joint64/src/proof.cpp
+@@ -58,7 +58,7 @@
+           MapState state(n,m);
+           for(int j=0;j<4*d;j+=4)state.add(E[j],E[j+1],E[j+2],E[j+3]);
+           excluded=o->reject(s->b,n,m,k,state,s->charts,s->e2,credit,
+-            [&](const Engine::Basis& a,Word w,const EquationCache::Key*){return s->prove(a,w);});
++            [&](const Engine::Basis& a,Word w,const EquationCache::Key*){return s->prove(a,w,n==8&&m==8);});
+           reason=excluded?"closed":!o->tried?"basis":o->budget<0?"budget":o->open?"open":"word_limit";
+        }
+     }

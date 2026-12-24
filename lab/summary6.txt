@@ -1,0 +1,13 @@
+round n version count ms nodes hits matched early cold subsets trialHits sampled writes saved metrics
+0 5 5.6.0 8 4710.91 10870 0 38 0 0 0 0 0 179.89 576 {}
+0 5 6.0.0 8 5545.72 10759 30 37 30 28 0 175 233 895.9 765 {'systems': 765, 'pairs': 55, 'general': 2, 'attempts': 108, 'uses': 242, 'across': 99, 'generalHits': 165, 'weight': 2821, 'cells': 7450}
+0 4 5.6.0 7 6854.25 29088 0 67 0 0 0 0 0 619.87 1463 {}
+0 4 6.0.0 7 8934.05 28729 69 76 69 60 0 174 288 2052.69 1542 {'systems': 1542, 'pairs': 141, 'general': 4, 'attempts': 152, 'uses': 319, 'across': 170, 'generalHits': 188, 'weight': 7431, 'cells': 8696}
+1 5 6.0.0 8 4978.18 10681 519 84 519 511 0 203 232 301.61 177 {'systems': 177, 'pairs': 39, 'general': 1, 'attempts': 82, 'uses': 806, 'across': 138, 'generalHits': 165, 'weight': 33196, 'cells': 24572}
+1 5 5.6.0 8 4752.74 10774 0 77 0 0 0 0 0 165.8 374 {}
+1 4 6.0.0 7 7416.81 28544 699 280 699 658 0 905 270 513.7 322 {'systems': 322, 'pairs': 126, 'general': 1, 'attempts': 135, 'uses': 1884, 'across': 153, 'generalHits': 200, 'weight': 67483, 'cells': 51870}
+1 4 5.6.0 7 7048.58 28758 0 269 0 0 0 0 0 281.26 616 {}
+2 5 5.6.0 8 4721.82 10734 0 107 0 0 0 0 0 179.14 369 {}
+2 5 6.0.0 8 5014.51 10768 58 110 58 54 0 881 231 412.49 194 {'systems': 194, 'pairs': 39, 'general': 2, 'attempts': 91, 'uses': 1049, 'across': 154, 'generalHits': 170, 'weight': 48700, 'cells': 32234}
+2 4 5.6.0 7 6901.55 28950 0 448 0 0 0 0 0 278.16 550 {}
+2 4 6.0.0 7 7301.69 28600 203 482 203 202 0 1621 259 558.91 323 {'systems': 323, 'pairs': 100, 'general': 2, 'attempts': 143, 'uses': 2306, 'across': 154, 'generalHits': 203, 'weight': 88377, 'cells': 63948}

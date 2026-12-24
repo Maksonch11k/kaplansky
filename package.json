@@ -1,0 +1,40 @@
+{
+  "name": "kaplansky-turbo",
+  "version": "7.4.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node start.cjs",
+    "test": "node lab73/match74.cjs && node lab73/share74.cjs && node lab73/learning.cjs && node lab73/test.cjs && node lab73/memory.cjs && node lab72/smoke.cjs && node lab72/test.cjs && npm run test:tree && node offline/test.cjs && node lab7/legacy.cjs",
+    "bench": "node lab/speed.cjs",
+    "build": "node build.cjs && node cycles/build.cjs",
+    "cycles": "node cycles/run.cjs",
+    "test:lab": "node lab65/test.cjs",
+    "test:iso": "node lab66/test.cjs && node lab66/smoke.cjs",
+    "bench:iso": "node lab66/bench.cjs",
+    "test:dense": "node lab67/test.cjs && node lab67/smoke.cjs && npm run test:learning67",
+    "bench:dense": "node lab67/bench.cjs",
+    "bench:roots": "node lab67/roots.cjs",
+    "test:learning67": "node lab67/learning.cjs && node lab67/application.cjs",
+    "test:tree": "node lab7/test.cjs && node lab7/smoke.cjs",
+    "bench:tree": "node lab7/bench.cjs",
+    "test:legacy": "npm run test:dense && node lab66/test.cjs && node lab66/smoke.cjs && node tests/check.cjs && node tests/accelerated.cjs && node tests/proofs64.cjs && node tests/combined64.cjs && node joint64/test.cjs && node tests/residual.cjs && node tests/coverage.cjs && node tests/moves.cjs && node tests/layers.cjs && node tests/differences.cjs && node engine/test.cjs && node engine/counts.test.cjs && node transfer/test.cjs && node tests/components.cjs && node tests/cycles.cjs && node tests/cycles4.cjs && node tests/bouquet-check.cjs && node --test --test-concurrency=1 tests/resilience.test.cjs tests/supervisor.test.cjs && node tests/invariants.cjs && node tests/v5.cjs && node tests/tail.cjs && node tests/accelerate.cjs && node tests/memory.cjs && node tests/packing.cjs && node tests/direct.cjs && node tests/overlap.cjs && node tests/banks64.cjs && node tests/reprove64.cjs && node tests/square64.cjs && node tests/cycles64.cjs && node tests/webcycles64.cjs && node tests/learning.cjs && node tests/experience.cjs && node tests/ram6.cjs && node tests/read62.cjs && node --expose-gc tests/compact62.cjs && node tests/minimize.cjs && node tests/revisit62.cjs && node tests/background.cjs && node tests/inherit61.cjs && node tests/upgrade62.cjs && node tests/reduction63.cjs && node --test --test-concurrency=1 tests/runtime63.cjs && node tests/algo63.cjs && node lab65/test.cjs",
+    "bench:scale": "node lab7/scale.cjs",
+    "bench:72": "node lab72/bench.cjs",
+    "bench:73": "node lab73/fringe.cjs"
+  },
+  "compatibleCheckpoints": {
+    "e809c8ad3a9b9ef5964f9dc81bdc953046bc567859c9ef34b10955124a3aac22": [
+      "975f69b7b782a1969ef72856e81a81bef9069cf58fe20bd153d9d371c1dc2d83",
+      "5031c9dc8a12f6fe563f97f35f1089f02f76261e2233be3fca6d23e74d43f8de",
+      "9da0ccd258ce3dbb117cef05e4c25d5a1123299a164531ea599a7541b760d28a",
+      "1e14494e9ca95cddacdfcd81d29d50efc841d13e25faeb67f738cd1dc46f1def",
+      "ea82d990f1c504099d57f70dc8e2fca37ac48e2343ded426b09356249f2a22a3",
+      "f577191f0e929d7e5e5a6ac33851e9544b1957480068fc754a8a86429963d387",
+      "3981fcf7b6b7f006bd3d44b9bbb406524a83367881eeac3846924e20c2a6d998"
+    ]
+  }
+}

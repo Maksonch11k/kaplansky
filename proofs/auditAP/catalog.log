@@ -1,0 +1,13 @@
+Graphs by maximum triangles [(0, 1), (1, 1), (2, 14), (3, 259), (4, 3044), (5, 3656), (6, 801), (7, 65), (8, 6), (9, 1), (10, 1)]
+bipartite COMPLETE 20762354 visits 180132 labelled six-column prefixes, 0 open
+t0to2 COMPLETE 270193022 visits 836604 labelled six-column prefixes, 0 open, 4896.1 CPU seconds
+t3 COMPLETE 336532327 visits 836604 labelled six-column prefixes, 0 open, 6504.249 CPU seconds
+t4plus COMPLETE 653310366 visits 1211112 labelled six-column prefixes, 0 open, 10639.321 CPU seconds
+>A labelg
+>Z 7849 graphs labelled from stdin to stdout in 0.06 sec.
+>A nauty-geng -d5D5 n=12 e=30
+>Z 7849 graphs generated in 0.65 sec
+>A labelg
+>Z 7849 graphs labelled from stdin to stdout in 0.06 sec.
+Canonical graph6 SHA256, sorted lines with LF: 829be02fa08e4f53c00ddb446e558743e703fab51f90272ede167140f2f5c99d
+COMPLETE 7849 types, 1280798069 visits, 0 open

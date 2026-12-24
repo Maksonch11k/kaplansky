@@ -1,0 +1,8 @@
+{"name":"before","i":0,"rows":8192,"cpu":3042.273,"elapsed":2823.14653,"deleted":6853,"sha":"259fc980add42ec4d3f42bc027b366c7911f5e2e39c2675e1fa7a0581d0a363c"}
+{"name":"before","i":1,"rows":8192,"cpu":3401.829,"elapsed":3338.830756999999,"deleted":6853,"sha":"259fc980add42ec4d3f42bc027b366c7911f5e2e39c2675e1fa7a0581d0a363c"}
+{"name":"after","i":0,"rows":8192,"cpu":3301.149,"elapsed":3248.6763100000007,"deleted":6853,"sha":"259fc980add42ec4d3f42bc027b366c7911f5e2e39c2675e1fa7a0581d0a363c"}
+{"name":"after","i":1,"rows":8192,"cpu":217.845,"elapsed":210.0122050000009,"deleted":6853,"sha":"259fc980add42ec4d3f42bc027b366c7911f5e2e39c2675e1fa7a0581d0a363c"}
+{"name":"after","i":0,"rows":8192,"cpu":3245.888,"elapsed":3206.6797239999996,"deleted":6853,"sha":"259fc980add42ec4d3f42bc027b366c7911f5e2e39c2675e1fa7a0581d0a363c"}
+{"name":"after","i":1,"rows":8192,"cpu":234.451,"elapsed":238.81974300000002,"deleted":6853,"sha":"259fc980add42ec4d3f42bc027b366c7911f5e2e39c2675e1fa7a0581d0a363c"}
+{"name":"before","i":0,"rows":8192,"cpu":3091.589,"elapsed":3159.0958549999996,"deleted":6853,"sha":"259fc980add42ec4d3f42bc027b366c7911f5e2e39c2675e1fa7a0581d0a363c"}
+{"name":"before","i":1,"rows":8192,"cpu":3258.206,"elapsed":3290.143225,"deleted":6853,"sha":"259fc980add42ec4d3f42bc027b366c7911f5e2e39c2675e1fa7a0581d0a363c"}

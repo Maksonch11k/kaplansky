@@ -1,0 +1,26 @@
+# Local mutable state and databases
+/state/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+writer.lock
+
+# Compiled native binaries and build artifacts
+*.node
+*.so
+*.dll
+*.exe
+*.o
+/cycles/search64
+/joint64/search64
+*.build-*
+__pycache__/
+*.py[cod]
+
+# Local OS/editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp

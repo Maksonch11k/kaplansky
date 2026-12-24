@@ -1,0 +1,8 @@
+/home/mtano/kaplansky_v3/research/turbo65/runtime/results/smoke/000-vA-online.log stream online 6 5.500s wall 5.145s cpu 163.4 MiB peak 0.475s init 0.545s start 3.980s search 0.443s save tests 106279 prior 2/0
+size   tests   startup  worker_ms   save_ms   wall_ms     hits trialHits  established system/pair
+live63-5x12     4947     126        776        53        964        0        0        0/0
+hold63-5x12     2025      52        239        55        350        0        0        0/0
+cases63-6x10    15414      62        197        47        310        0        0        0/0
+cases63-7x10    23516      89        781        59        936        0        0        0/0
+cases63-8x8    17520     127        863       154       1152        0        0        0/0
+cases63-6x12    42857      90       1124        75       1298        2        0        2/0

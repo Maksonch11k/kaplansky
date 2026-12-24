@@ -1,0 +1,12 @@
+{"version":"5.2.0","round":0,"n":3,"m":40,"workers":2,"ms":3840.8497,"nodes":1258939,"saved":4408,"hits":1,"commits":48,"times":[3007,3841]}
+{"version":"5.3.0","round":0,"n":3,"m":40,"workers":2,"ms":1569.5567999999994,"nodes":64304,"saved":398,"hits":0,"commits":17,"times":[771,1570]}
+{"version":"5.2.0","round":0,"n":5,"m":12,"workers":2,"ms":5057.2258,"nodes":58216,"saved":4251,"hits":0,"commits":38,"times":[5057,3591]}
+{"version":"5.3.0","round":0,"n":5,"m":12,"workers":2,"ms":2656.7418,"nodes":29896,"saved":1670,"hits":0,"commits":23,"times":[2657,2039]}
+{"version":"5.3.0","round":1,"n":3,"m":40,"workers":2,"ms":1575.5882000000001,"nodes":64266,"saved":409,"hits":0,"commits":17,"times":[739,1576]}
+{"version":"5.2.0","round":1,"n":3,"m":40,"workers":2,"ms":3187.8563999999988,"nodes":1251662,"saved":4352,"hits":1,"commits":46,"times":[2341,3188]}
+{"version":"5.3.0","round":1,"n":5,"m":12,"workers":2,"ms":2868.8194000000003,"nodes":29925,"saved":1686,"hits":0,"commits":24,"times":[2869,2094]}
+{"version":"5.2.0","round":1,"n":5,"m":12,"workers":2,"ms":6223.5280999999995,"nodes":57334,"saved":4181,"hits":0,"commits":47,"times":[6223,4532]}
+{"version":"5.2.0","round":2,"n":3,"m":40,"workers":2,"ms":3984.0397999999986,"nodes":1251415,"saved":4338,"hits":1,"commits":47,"times":[2935,3984]}
+{"version":"5.3.0","round":2,"n":3,"m":40,"workers":2,"ms":1519.8053,"nodes":64297,"saved":405,"hits":0,"commits":17,"times":[801,1520]}
+{"version":"5.2.0","round":2,"n":5,"m":12,"workers":2,"ms":4925.191500000001,"nodes":58630,"saved":4230,"hits":0,"commits":39,"times":[4925,3494]}
+{"version":"5.3.0","round":2,"n":5,"m":12,"workers":2,"ms":2692.5071000000025,"nodes":29702,"saved":1696,"hits":0,"commits":21,"times":[2692,1943]}

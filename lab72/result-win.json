@@ -1,0 +1,333 @@
+{
+  "version": "7.2.1",
+  "backend": "native",
+  "node": "v24.24.0",
+  "platform": "win32",
+  "limit": 60000,
+  "intervals": [
+    {
+      "id": 16,
+      "key": "553-22222",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 2069.03
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.26
+      }
+    },
+    {
+      "id": 18,
+      "key": "544-11125",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 394.92
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.1
+      }
+    },
+    {
+      "id": 20,
+      "key": "544-11224",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 843.09
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.09
+      }
+    },
+    {
+      "id": 21,
+      "key": "544-11233",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 1147.73
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.14
+      }
+    },
+    {
+      "id": 22,
+      "key": "544-12223",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 3349.33
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 0.16
+      }
+    },
+    {
+      "id": 26,
+      "key": "642-1135",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 2340.03
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 211.14
+      }
+    },
+    {
+      "id": 27,
+      "key": "642-1144",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 888.8
+      },
+      "current": {
+        "tests": 1,
+        "done": true,
+        "open": 0,
+        "ms": 32.58
+      }
+    },
+    {
+      "id": 28,
+      "key": "642-1225",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 683.97
+      },
+      "current": {
+        "tests": 22450,
+        "done": true,
+        "open": 0,
+        "ms": 462.96
+      }
+    },
+    {
+      "id": 34,
+      "key": "633-1126",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 325.26
+      },
+      "current": {
+        "tests": 25749,
+        "done": true,
+        "open": 0,
+        "ms": 221.72
+      }
+    },
+    {
+      "id": 35,
+      "key": "633-1135",
+      "baseline": {
+        "tests": 60000,
+        "done": false,
+        "open": 0,
+        "ms": 495.36
+      },
+      "current": {
+        "tests": 18105,
+        "done": true,
+        "open": 0,
+        "ms": 160.19
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "n": 3,
+      "m": 40,
+      "oldMatrix": {
+        "ms": 58.15,
+        "steps": 4096,
+        "depth": 58,
+        "probes": 4018,
+        "done": false
+      },
+      "online": {
+        "ms": 50.23,
+        "steps": 4096,
+        "depth": 60,
+        "probes": 2355,
+        "done": false
+      }
+    },
+    {
+      "n": 6,
+      "m": 10,
+      "oldMatrix": {
+        "ms": 30.04,
+        "steps": 4096,
+        "depth": 15,
+        "probes": 4073,
+        "done": false
+      },
+      "online": {
+        "ms": 1.15,
+        "steps": 5,
+        "depth": 4,
+        "probes": 12,
+        "done": true
+      }
+    },
+    {
+      "n": 9,
+      "m": 16,
+      "oldMatrix": {
+        "ms": 253.15,
+        "steps": 4096,
+        "depth": 44,
+        "probes": 4055,
+        "done": false
+      },
+      "online": {
+        "ms": 70.67,
+        "steps": 4096,
+        "depth": 21,
+        "probes": 3518,
+        "done": false
+      }
+    },
+    {
+      "n": 10,
+      "m": 10,
+      "oldMatrix": {
+        "ms": 414.36,
+        "steps": 4096,
+        "depth": 36,
+        "probes": 4065,
+        "done": false
+      },
+      "online": {
+        "ms": 0.54,
+        "steps": 9,
+        "depth": 8,
+        "probes": 40,
+        "done": true
+      }
+    },
+    {
+      "n": 10,
+      "m": 12,
+      "oldMatrix": {
+        "ms": 48.59,
+        "steps": 4096,
+        "depth": 19,
+        "probes": 4061,
+        "done": false
+      },
+      "online": {
+        "ms": 111.07,
+        "steps": 4096,
+        "depth": 19,
+        "probes": 3585,
+        "done": false
+      }
+    },
+    {
+      "n": 12,
+      "m": 12,
+      "oldMatrix": {
+        "ms": 678.47,
+        "steps": 4096,
+        "depth": 47,
+        "probes": 4057,
+        "done": false
+      },
+      "online": {
+        "ms": 211.17,
+        "steps": 4096,
+        "depth": 22,
+        "probes": 3703,
+        "done": false
+      }
+    },
+    {
+      "n": 17,
+      "m": 22,
+      "oldMatrix": {
+        "ms": 62.72,
+        "steps": 4096,
+        "depth": 33,
+        "probes": 4027,
+        "done": false
+      },
+      "online": {
+        "ms": 151.23,
+        "steps": 4096,
+        "depth": 22,
+        "probes": 3807,
+        "done": false
+      }
+    },
+    {
+      "n": 40,
+      "m": 40,
+      "oldMatrix": {
+        "ms": 7.45,
+        "steps": 512,
+        "depth": 360,
+        "probes": 361,
+        "done": false
+      },
+      "online": {
+        "ms": 3.54,
+        "steps": 512,
+        "depth": 82,
+        "probes": 309,
+        "done": false
+      }
+    },
+    {
+      "n": 1000,
+      "m": 1000,
+      "oldMatrix": {
+        "ms": 164.89,
+        "steps": 512,
+        "depth": 0,
+        "probes": 0,
+        "done": false
+      },
+      "online": {
+        "ms": 20.28,
+        "steps": 512,
+        "depth": 1127,
+        "probes": 1252,
+        "done": false
+      }
+    }
+  ]
+}

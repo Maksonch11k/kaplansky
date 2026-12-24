@@ -1,0 +1,4 @@
+{"checkpoint":"before-73.sqlite","time":"2026-12-17T21:27:03.840Z","checks":1935509691,"done":25,"remaining":400,"candidates":0,"newlyClosed":[],"advanced":[16,18,20,21,22,26],"intervalsPassed":6,"intervalsStillPending":394}
+{"checkpoint":"before-731.sqlite","time":"2026-12-17T21:42:05.435Z","checks":2071907985,"done":28,"remaining":397,"candidates":0,"newlyClosed":[20,21,22],"advanced":[16,18,26],"intervalsPassed":6,"intervalsStillPending":394}
+{"checkpoint":"before-732.sqlite","time":"2026-12-17T21:55:49.120Z","checks":2206532612,"done":28,"remaining":397,"candidates":0,"newlyClosed":[],"advanced":[16,18,26,27,28,29],"intervalsPassed":9,"intervalsStillPending":391}
+{"checkpoint":"last.sqlite","time":"2026-12-17T21:58:20.252Z","checks":2227324634,"done":29,"remaining":396,"candidates":0,"newlyClosed":[28],"advanced":[16,18,26,27,29,30],"intervalsPassed":10,"intervalsStillPending":390}

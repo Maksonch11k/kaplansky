@@ -1,0 +1,8 @@
+dump.o: dump.cpp native/batch.hpp native/residue64.hpp native/tail.hpp \
+ native/charts.hpp native/coverage.hpp native/kap_engine.hpp \
+ native/prepair.hpp native/tail_cosets.hpp native/basis_moves.hpp \
+ native/collect.hpp native/map_state.hpp native/chains63.hpp \
+ native/triples64.hpp native/progressions64.hpp native/matching63.hpp \
+ native/relation_data.hpp native/orbits.hpp native/local_distinct64.hpp \
+ native/closures65.hpp native/adjust.hpp native/adjust64.hpp \
+ native/joint64.hpp

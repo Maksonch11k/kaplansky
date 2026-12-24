@@ -1,0 +1,42 @@
+01010110 XXXX
+01010112 XyXXX
+01010220 YYXX
+01010221 YxYXX
+01012021 YxyXX
+01012120 YXyXX
+01020112 XyXYX
+01020120 YXYX
+01021012 XyxYX
+01021021 YxxYX
+rrr
+rrs
+rrrr
+rrrs
+rrss
+rsrs
+rrrrr
+rrrrs
+rrrss
+rrsrs
+rrrrrr
+rrrrrs
+rrrrss
+rrrsrs
+rrrsss
+rrsrrs
+rrsrss
+rsrsrs
+[(12, 6)]
+order 3 extra [] tested 14 left 2 ['bbb', 'bababa']
+order 4 extra [] tested 41 left 13 ['bbbb', 'bbabba', 'babbab', 'babababa', 'bbaBBa', 'bbaBaBa', 'babaBBa', 'babaBaBa', 'baBabaBa', 'baBBab', 'baBBaba', 'baBaBab', 'baBaBaba']
+order 5 extra [(1, 1, 1, 1)] tested 122 left 1 ['bababababa']
+order 5 extra [(1, 0, 1, 0, 1, 0, 1, 0)] tested 122 left 1 ['bbbbb']
+s11 84 0c4a8561a25e7c332b9bd741ad182c3cb3ecd0f62ef1b1ba8d4cd0c355c1a8f3
+s12 1380 6a2a3e9c50b83f8e84f465373c0d2273887e6dae39a889b75ed15087c145b0d9
+s13 37608 8e1b52d909b6649a2aab07c7debb7fb32a5714aa842b2883eef71b2837077326
+11 Counter()
+12 Counter()
+13 Counter()
+1 0101010220 40
+12 0101201021 36
+16 0101210120 40

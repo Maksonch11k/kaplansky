@@ -1,0 +1,58 @@
+matched release logs/release-linux.jsonl
+matched release logs/release-windows.jsonl
+entries, confirmed transfers, uses of A rules, proof saves 195 222605 318486 766116
+all count 256 CPU 95.059 85.621 86.871 speed 1.1102 1.0943 0.9856 wall 95.141 85.715 86.963
+nodes 5657272 4258978 4254818 probes 4738427 4561340 4553351 eligible / used / prev / cross-size / local 1209478 222605 133601 82092 318486
+raw [[104.493251, 92.769519, 92.433703], [95.05859, 85.620597, 86.87098], [88.426039, 75.92167, 77.798703]]
+with-init count 256 CPU 95.282 85.814 86.995 speed 1.1103 1.0953 0.9864 wall 95.36 85.905 87.084
+nodes 5657272 4258978 4254818 probes 4738427 4561340 4553351 eligible / used / prev / cross-size / local 1209478 222605 133601 82092 318486
+raw [[104.909224, 93.003765, 92.54644], [95.281758, 85.814381, 86.994987], [88.727388, 76.169157, 77.979249]]
+6 count 64 CPU 32.623 29.918 28.293 speed 1.0904 1.1531 1.0574 wall 32.66 29.934 28.296
+nodes 2836619 1993859 1993193 probes 970943 926683 925592 eligible / used / prev / cross-size / local 313287 63042 31682 24046 57478
+7 count 64 CPU 24.737 21.342 21.118 speed 1.1591 1.1714 1.0106 wall 24.779 21.401 21.191
+nodes 1664194 1290858 1290248 probes 862785 828502 827595 eligible / used / prev / cross-size / local 301667 63887 39863 30626 60125
+8 count 128 CPU 36.708 34.361 36.094 speed 1.0683 1.017 0.952 wall 36.75 34.38 36.185
+nodes 1156459 974261 971377 probes 2904699 2806155 2800164 eligible / used / prev / cross-size / local 594524 95676 62056 27420 200883
+part1 count 64 CPU 15.808 13.539 13.459 speed 1.1676 1.1745 1.0059 wall 15.852 13.61 13.48
+nodes 1223383 947207 946554 probes 793215 759173 758071 eligible / used / prev / cross-size / local 228747 37451 17466 9445 56056
+part2 count 64 CPU 22.737 20.132 20.386 speed 1.1294 1.1153 0.9875 wall 22.801 20.167 20.489
+nodes 1878242 1324997 1323729 probes 1289422 1246694 1245137 eligible / used / prev / cross-size / local 337361 56339 42436 23747 79394
+part3 count 64 CPU 9.664 9.068 8.854 speed 1.0657 1.0915 1.0242 wall 9.648 9.042 8.876
+nodes 929092 769014 768120 probes 442406 427303 426234 eligible / used / prev / cross-size / local 160207 31004 24328 13951 29000
+part4 count 64 CPU 44.528 40.721 39.342 speed 1.0935 1.1318 1.035 wall 44.515 40.744 39.49
+nodes 1626555 1217760 1216415 probes 2213384 2128170 2123909 eligible / used / prev / cross-size / local 483163 97811 49371 34949 154036
+sensitivity 0 1.0897 1.1132 1.1438
+sensitivity 1 1.1015 1.1388 1.1818
+sensitivity 2 0.996 1.0218 1.0552
+wins +10%, losses -10%, >1.5x, max CPU 127 30 20 (11476.073, 10783.527, 11196.939)
+joint, nodes, probes 195 5657272 4738427
+joint, nodes, probes 195 4257524 4556832
+elapsed AB 102.471 111.001  BA 85.711 102.660  sums 205.131 196.713  ratio 1.0428
+cpu AB 101.430 109.580  BA 84.129 101.556  sums 202.986 193.708  ratio 1.0479
+opened AB 6.751 9.267  BA 7.859 6.462  sums 13.213 17.127  ratio 0.7715
+(6, 12) 27 64
+(7, 10) 40 64
+(8, 8) 128 128
+[((6, 12), 11068), ((7, 10), 13287), ((8, 8), 41066)] total 65421 global distinct 1039
+1 366
+21 7033
+41 13930
+61 20787
+81 27625
+101 34515
+121 40956
+141 47371
+161 54050
+181 60664
+Verified 195 table instances and 65421 individual prohibitions
+/home/mtano/kaplansky_v3/research/turbo65/Turbo65Lab/lab65/graph/v1/train.err 53 53 590 CacheInfo(hits=37615, misses=10143, maxsize=None, currsize=10143)
+/home/mtano/kaplansky_v3/research/turbo65/Turbo65Lab/lab65/graph/v1/blind.err 78 78 919 CacheInfo(hits=99125, misses=27977, maxsize=None, currsize=27977)
+Base proofs and graph certificates verified
+verified 56 families 16
+negative gate tests 10
+records 1121 reps 1 hits 280 time 0.00404
+records 2000 reps 10 hits 6280 time 0.018783
+synthetic Counter({(0, 0): 841, (1, 1): 280})
+parents [((6, 'direct'), 352), ((6, 'incremental'), 352), ((6, 'weighted'), 376), ((7, 'direct'), 276), ((7, 'incremental'), 276), ((7, 'weighted'), 315)]
+examples [((6, 'p00-5'), 110), ((6, 'p11-4'), 58), ((6, 'p13-5'), 57), ((6, 'p17-4'), 55), ((6, 'p24-4'), 51), ((6, 'p53-7'), 21), ((7, 'p05-5'), 71), ((7, 'p08-5'), 60), ((7, 'p22-5'), 53), ((7, 'p36-5'), 30), ((7, 'p45-5'), 23), ((7, 'p50-5'), 21), ((7, 'p57-5'), 18)]
+Complete transfer replay and offline chain certificates verified

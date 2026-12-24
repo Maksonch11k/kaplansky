@@ -1,0 +1,72 @@
+{
+  id: '3x40',
+  k: 4,
+  roots: 1,
+  skipped: 3,
+  steps: 786432,
+  items: 96,
+  sec: 3.5
+}
+{
+  id: '4x16',
+  k: 28,
+  roots: 5,
+  skipped: 3,
+  steps: 98120,
+  items: 48,
+  sec: 1.2
+}
+{
+  id: '5x14',
+  k: 213,
+  roots: 4,
+  skipped: 5,
+  steps: 98304,
+  items: 48,
+  sec: 1.2
+}
+{
+  id: '6x12',
+  k: 2076,
+  roots: 4,
+  skipped: 0,
+  steps: 98304,
+  items: 48,
+  sec: 1.8
+}
+{
+  id: '7x10',
+  k: 21486,
+  roots: 4,
+  skipped: 2,
+  steps: 98304,
+  items: 48,
+  sec: 2.2
+}
+{
+  id: '8x8',
+  k: 252833,
+  roots: 4,
+  skipped: 13,
+  steps: 98304,
+  items: 48,
+  sec: 20.7
+}
+{
+  id: '3x38',
+  k: 4,
+  roots: 1,
+  skipped: 3,
+  steps: 524288,
+  items: 64,
+  sec: 3.9
+}
+{
+  id: '6x14',
+  k: 2076,
+  roots: 6,
+  skipped: 8,
+  steps: 131072,
+  items: 64,
+  sec: 2.8
+}

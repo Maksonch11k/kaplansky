@@ -1,0 +1,33 @@
+paths 26 nodes 435
+alt 16399 good 3190 fail 0
+k 6 L 30 aut 2 tested 895261 left 0 cpu 7.62586 cores 2980 done 1
+1 1 canon 1 pass 1 group 0 shift 0 repeat 0 HLT 0
+2 5 canon 5 pass 5 group 0 shift 0 repeat 0 HLT 0
+3 40 canon 40 pass 39 group 1 shift 0 repeat 0 HLT 0
+4 418 canon 247 pass 247 group 0 shift 0 repeat 0 HLT 0
+5 2328 canon 1970 pass 1850 group 55 shift 64 repeat 0 HLT 1
+6 14792 canon 14792 pass 14766 group 26 shift 0 repeat 0 HLT 0
+7 141894 canon 141894 pass 117010 group 20667 shift 2572 repeat 0 HLT 1645
+8 9588 canon 9492 pass 9437 group 55 shift 0 repeat 0 HLT 0
+9 90735 canon 90735 pass 2980 group 33668 shift 843 repeat 0 HLT 53244
+10 104818 canon 104818 pass 22698 group 18660 shift 176 repeat 0 HLT 62121
+11 214487 canon 214487 pass 10517 group 30471 shift 316 repeat 0 HLT 172924
+12 73724 canon 73724 pass 31479 group 9864 shift 54 repeat 0 HLT 30898
+13 201164 canon 201164 pass 4617 group 12560 shift 135 repeat 0 HLT 183726
+14 38655 canon 38655 pass 338 group 5505 shift 1 repeat 0 HLT 32807
+15 2756 canon 2756 pass 30 group 746 shift 0 repeat 0 HLT 1977
+16 135 canon 135 pass 71 group 17 shift 0 repeat 0 HLT 45
+17 334 canon 334 pass 2 group 96 shift 0 repeat 0 HLT 236
+18 12 canon 12 pass 0 group 0 shift 0 repeat 0 HLT 12
+19 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+20 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+21 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+22 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+23 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+24 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+25 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+26 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+27 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+28 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+29 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+30 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0

@@ -1,0 +1,44 @@
+--- a/tests/runtime63.cjs
++++ b/tests/runtime63.cjs
+@@ -441,3 +441,41 @@
+     return explicit.close()
+   }finally{jobs.active=null}
+ })
++
++test('overlap an early checkpoint only after the whole pool refills, keep published progress and pause durable',{skip:!enough(3)},async t=>{
++  const open=setup(t)
++  const {jobs,store}=open()
++  const id=start(jobs,5,12,3)
++  const {pool,r}=jobs.active
++  const before=store.generation
++  const send=(w,keys=[])=>w.worker.reply({batch:[result(w,5,12,1,keys)]})
++  // Start three real slices, then model another 240 ms round by
++  // aging the active timestamps without depending on wall-clock races.
++  for(const w of pool)send(w,[conflict1])
++  assert.equal(store.generation,before)
++  jobs.active.buffer.began-=240
++  for(const w of pool)w.dispatched-=240
++  send(pool[0],[conflict2]);send(pool[1])
++  assert.equal(store.generation,before)
++  send(pool[2])
++  assert.equal(store.generation,before+1)
++  assert.equal(store.bank.pendingCount,2)
++  assert.equal(store.load().get(id).tests,r.tests)
++  assert(!jobs.active.buffer)
++  send(pool[0])
++  assert(jobs.active.buffer)
++  const published=jobs.state(id).run
++  assert.equal(store.load().get(id).tests,published.tests)
++  send(pool[1])
++  jobs.command('pause',{id})
++  for(const w of pool)if(w.task!==null)send(w)
++  assert.equal(jobs.active,null)
++  const saved=store.load().get(id)
++  assert.equal(saved.status,'paused')
++  assert.equal(saved.tests,r.tests)
++  assert(saved.tests>published.tests)
++  await jobs.close()
++  const resumed=open()
++  assert.equal(resumed.jobs.runs.get(id).tests,saved.tests)
++  assert.deepEqual(resumed.jobs.runs.get(id).tasks,saved.tasks)
++})

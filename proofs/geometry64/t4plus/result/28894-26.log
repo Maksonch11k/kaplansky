@@ -1,0 +1,35 @@
+paths 155663 nodes 1475490
+progress 1000000 1976 0 13 12.8253
+progress 2000000 2890 0 10 38.3301
+alt 94622 good 17769 fail 0
+k 6 L 30 aut 72 tested 2943746 left 0 cpu 65.2147 cores 3630 done 1
+1 1 canon 1 pass 1 group 0 shift 0 repeat 0 HLT 0
+2 5 canon 4 pass 4 group 0 shift 0 repeat 0 HLT 0
+3 29 canon 9 pass 9 group 0 shift 0 repeat 0 HLT 0
+4 132 canon 109 pass 109 group 0 shift 0 repeat 0 HLT 0
+5 1363 canon 963 pass 957 group 6 shift 0 repeat 0 HLT 0
+6 9132 canon 4668 pass 4557 group 69 shift 38 repeat 0 HLT 4
+7 54684 canon 23219 pass 23203 group 16 shift 0 repeat 0 HLT 0
+8 4874 canon 3148 pass 2958 group 139 shift 12 repeat 0 HLT 39
+9 21335 canon 13558 pass 3630 group 1931 shift 39 repeat 0 HLT 7958
+10 143862 canon 143862 pass 71393 group 711 shift 5 repeat 0 HLT 71014
+11 927316 canon 927316 pass 11361 group 8763 shift 36 repeat 0 HLT 907081
+12 105314 canon 105314 pass 86194 group 1342 shift 22 repeat 0 HLT 15171
+13 1194891 canon 1194891 pass 15458 group 17965 shift 47 repeat 0 HLT 1159128
+14 220216 canon 220216 pass 22254 group 11529 shift 4 repeat 0 HLT 184734
+15 170468 canon 170468 pass 12688 group 9495 shift 0 repeat 0 HLT 147961
+16 91961 canon 91961 pass 3845 group 4665 shift 0 repeat 0 HLT 83370
+17 33629 canon 33629 pass 638 group 1349 shift 1 repeat 0 HLT 31608
+18 6282 canon 6282 pass 376 group 233 shift 0 repeat 0 HLT 5648
+19 2217 canon 2217 pass 285 group 66 shift 0 repeat 0 HLT 1854
+20 1735 canon 1735 pass 21 group 15 shift 0 repeat 0 HLT 1699
+21 176 canon 176 pass 0 group 0 shift 0 repeat 0 HLT 176
+22 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+23 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+24 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+25 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+26 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+27 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+28 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+29 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+30 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0

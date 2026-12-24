@@ -1,0 +1,98 @@
+progress 100000 1137 0 10 0.813169
+progress 200000 2506 0 10 1.501
+progress 300000 3772 0 10 3.01629
+progress 400000 5240 0 10 3.65575
+progress 500000 6179 0 10 4.55677
+progress 600000 7542 0 10 5.47788
+progress 700000 8970 0 10 6.14407
+progress 800000 10434 0 10 6.89762
+progress 900000 11912 0 12 7.71796
+progress 1000000 13253 0 10 8.87731
+progress 1100000 14595 0 10 9.90036
+progress 1200000 15928 0 10 10.8292
+progress 1300000 17211 0 10 11.8136
+progress 1400000 18601 0 10 12.5897
+progress 1500000 20054 0 10 13.3177
+progress 1600000 21347 0 10 14.3185
+progress 1700000 22633 0 10 15.3716
+progress 1800000 24080 0 10 16.0013
+progress 1900000 25248 0 10 17.3247
+progress 2000000 26669 0 8 18.2335
+progress 2100000 27779 0 10 18.9351
+progress 2200000 29170 0 10 19.7873
+progress 2300000 30600 0 10 20.5322
+progress 2400000 31188 0 14 22.2994
+progress 2500000 31625 0 12 24.1979
+progress 2600000 32197 0 12 26.3487
+progress 2700000 32836 0 9 28.3357
+progress 2800000 33576 0 12 30.0915
+progress 2900000 33839 0 12 32.8211
+progress 3000000 34265 0 10 35.1803
+progress 3100000 35187 0 12 36.8139
+progress 3200000 36060 0 12 38.501
+progress 3300000 36817 0 10 39.7679
+progress 3400000 37601 0 12 41.2633
+progress 3500000 38485 0 9 42.9197
+progress 3600000 39272 0 10 44.7981
+progress 3700000 39970 0 12 46.8402
+progress 3800000 40783 0 10 48.7599
+progress 3900000 41456 0 12 50.6999
+progress 4000000 42012 0 10 52.6899
+progress 4100000 42859 0 11 54.5386
+progress 4200000 43572 0 12 56.5496
+progress 4300000 44174 0 10 59.1782
+progress 4400000 44841 0 11 60.9845
+progress 4500000 45456 0 12 62.7666
+progress 4600000 46095 0 10 64.5961
+progress 4700000 46585 0 12 66.7241
+progress 4800000 47480 0 10 68.1283
+progress 4900000 48631 0 10 69.5087
+progress 5000000 49559 0 12 71.0843
+progress 5100000 50092 0 11 73.1541
+progress 5200000 50461 0 13 75.2399
+progress 5300000 50828 0 10 77.8165
+progress 5400000 51269 0 10 79.8585
+progress 5500000 51797 0 12 81.4257
+progress 5600000 52069 0 12 83.4359
+progress 5700000 52377 0 12 85.2043
+progress 5800000 52846 0 12 87.0768
+progress 5900000 53469 0 12 89.2106
+progress 6000000 53983 0 12 91.2291
+progress 6100000 54940 0 9 92.7161
+progress 6200000 55769 0 10 94.5046
+progress 6300000 56339 0 10 96.7487
+progress 6400000 56934 0 12 98.8185
+progress 6500000 57457 0 10 101.489
+progress 6600000 58159 0 12 103.285
+progress 6700000 58891 0 9 104.928
+k 12 L 30 aut 72 tested 6777508 left 0 cpu 106.668 cores 59328 done 1
+01 1 canon 1 pass 1 group 0 shift 0 repeat 0 HLT 0
+02 5 canon 4 pass 4 group 0 shift 0 repeat 0 HLT 0
+03 29 canon 9 pass 9 group 0 shift 0 repeat 0 HLT 0
+14 132 canon 109 pass 109 group 0 shift 0 repeat 0 HLT 0
+24 1363 canon 963 pass 957 group 6 shift 0 repeat 0 HLT 0
+34 9132 canon 4668 pass 4557 group 69 shift 38 repeat 0 HLT 4
+15 54684 canon 23219 pass 23203 group 16 shift 0 repeat 0 HLT 0
+25 73841 canon 48588 pass 45532 group 2104 shift 194 repeat 0 HLT 758
+35 328957 canon 211619 pass 59328 group 31125 shift 689 repeat 0 HLT 120477
+06 474624 canon 474624 pass 472900 group 1724 shift 0 repeat 0 HLT 0
+46 3032799 canon 3032799 pass 48406 group 14474 shift 78 repeat 0 HLT 2969581
+17 386194 canon 386194 pass 378807 group 716 shift 0 repeat 0 HLT 0
+27 2435741 canon 2435741 pass 17356 group 14733 shift 21 repeat 0 HLT 2403628
+67 124735 canon 124735 pass 1184 group 10945 shift 0 repeat 0 HLT 112601
+08 4736 canon 4736 pass 4198 group 538 shift 0 repeat 0 HLT 0
+58 26917 canon 26917 pass 383 group 2539 shift 0 repeat 0 HLT 23995
+78 1812 canon 1812 pass 32 group 484 shift 0 repeat 0 HLT 1296
+19 128 canon 128 pass 99 group 29 shift 0 repeat 0 HLT 0
+39 632 canon 632 pass 2 group 151 shift 0 repeat 0 HLT 479
+69 10 canon 10 pass 0 group 2 shift 0 repeat 0 HLT 8
+89 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+410 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+510 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+710 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+910 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+211 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+311 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+611 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+811 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+1011 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0

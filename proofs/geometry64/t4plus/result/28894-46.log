@@ -1,0 +1,36 @@
+paths 155663 nodes 1475490
+progress 1000000 2003 0 12 15.9637
+progress 2000000 2945 0 10 41.6513
+progress 3000000 3686 0 14 68.1199
+alt 118181 good 28677 fail 0
+k 6 L 30 aut 72 tested 3186209 left 0 cpu 71.6932 cores 3856 done 1
+1 1 canon 1 pass 1 group 0 shift 0 repeat 0 HLT 0
+2 5 canon 4 pass 4 group 0 shift 0 repeat 0 HLT 0
+3 29 canon 9 pass 9 group 0 shift 0 repeat 0 HLT 0
+4 132 canon 109 pass 109 group 0 shift 0 repeat 0 HLT 0
+5 1363 canon 963 pass 957 group 6 shift 0 repeat 0 HLT 0
+6 9132 canon 4668 pass 4557 group 69 shift 38 repeat 0 HLT 4
+7 54684 canon 23219 pass 23203 group 16 shift 0 repeat 0 HLT 0
+8 4671 canon 3114 pass 2917 group 144 shift 3 repeat 0 HLT 50
+9 21089 canon 13701 pass 3856 group 1908 shift 48 repeat 0 HLT 7889
+10 153633 canon 153633 pass 77089 group 855 shift 3 repeat 0 HLT 74979
+11 997503 canon 997503 pass 12868 group 8414 shift 16 repeat 0 HLT 976088
+12 117234 canon 117234 pass 97171 group 704 shift 0 repeat 0 HLT 16173
+13 1409291 canon 1409291 pass 13828 group 25330 shift 18 repeat 0 HLT 1366831
+14 226594 canon 226594 pass 29783 group 11002 shift 0 repeat 0 HLT 182556
+15 199908 canon 199908 pass 4394 group 16386 shift 0 repeat 0 HLT 178980
+16 31269 canon 31269 pass 446 group 2088 shift 0 repeat 0 HLT 28719
+17 4009 canon 4009 pass 38 group 124 shift 0 repeat 0 HLT 3843
+18 301 canon 301 pass 101 group 33 shift 0 repeat 0 HLT 162
+19 627 canon 627 pass 9 group 24 shift 0 repeat 0 HLT 594
+20 52 canon 52 pass 0 group 0 shift 0 repeat 0 HLT 52
+21 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+22 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+23 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+24 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+25 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+26 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+27 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+28 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+29 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+30 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0

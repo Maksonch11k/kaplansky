@@ -1,0 +1,50 @@
+streams-A.log stream online 8 56.747s wall 51.472s cpu 325.0 MiB peak 6.860s init 1.408s start 42.955s search 5.137s save tests 1931379 prior 12/0
+size   tests   startup  worker_ms   save_ms   wall_ms     hits trialHits  established system/pair
+3x40   786432     325       4903       273       5544        0        0        0/0
+4x16    98120     128       1671       108       1928        0      357        0/0
+5x14    98304      84       1267        34       1404        0       72        0/0
+6x12    98304     111       2128       155       2417        6      243        0/0
+7x10    98304      99       2571       329       3026        1     1159        0/0
+8x8    96555     164      22165      3939      26389        5     1695       12/0
+3x38   524288     337       5418       149       5976        0       20        0/0
+6x14   131072     159       2833       150       3182        0      105        0/0
+streams-A.log replay online 8 49.646s wall 48.727s cpu 244.0 MiB peak 2.205s init 0.792s start 45.480s search 0.817s save tests 1930840 prior 4145/9814
+size   tests   startup  worker_ms   save_ms   wall_ms     hits trialHits  established system/pair
+3x40   786432     328       6492       348       7218        2        0        2/516
+4x16    98120      74       2146        40       2292        1      358        2/154
+5x14    98304      52       1546        20       1639        4       73        5/0
+6x12    98304      56       2741        29       2856      238      411      435/5420
+7x10    98304      95       3655        65       3854      454     1171      461/3116
+8x8    96016      94      21321       220      21733     2477     2153     3139/607
+3x38   524288      40       4774        53       4896        0       29        9/0
+6x14   131072      54       2805        43       2941       76      121       92/1
+streams-B.log stream online 8 72.095s wall 65.227s cpu 301.6 MiB peak 10.078s init 1.549s start 53.581s search 6.393s save tests 1930821 prior 1/0
+size   tests   startup  worker_ms   save_ms   wall_ms     hits trialHits  established system/pair
+3x40   786432     402       6390      1057       7911        0        0        0/0
+4x16    98120     137       1879       225       2267        0      357        0/0
+5x14    98304     100       1523       145       1792        0       72        0/0
+6x12    98304     128       2897       268       3326        6      247        0/0
+7x10    98304     140       2951       236       3365        2     1097        1/0
+8x8    95997     135      27713      3753      31736        5     1494        0/0
+3x38   524288     260       6783       412       7510        0       20        0/0
+6x14   131072     248       3445       296       4038        0      105        0/0
+streams-off.log stream off 8 70.396s wall 65.146s cpu 238.2 MiB peak 12.395s init 0.450s start 54.417s search 2.772s save tests 1950537 prior 0/0
+size   tests   startup  worker_ms   save_ms   wall_ms     hits trialHits  established system/pair
+3x40   786432      56       8470       379       8963        0        0        0/0
+4x16    98120      52       1482        91       1647        0        0        0/0
+5x14    98571      56       1787       196       2063        0        0        0/0
+6x12    99521      60       3405        81       3582        0        0        0/0
+7x10   109512      54       2971        91       3139        0        0        0/0
+8x8   102671      67      28150      1549      29860        0        0        0/0
+3x38   524638      55       5329       234       5647        0        0        0/0
+6x14   131072      50       2823       151       3057        0        0        0/0
+streams-frozen.log stream frozen 8 52.582s wall 48.163s cpu 276.2 MiB peak 8.286s init 0.642s start 41.122s search 2.209s save tests 1931466 prior 0/0
+size   tests   startup  worker_ms   save_ms   wall_ms     hits trialHits  established system/pair
+3x40   786432     268       4869       199       5383        0        0        0/0
+4x16    98120      52       1677       168       1918        0      357        0/0
+5x14    98304      69       1586        83       1764        0       72        0/0
+6x12    98304      41       2282        32       2378        6      243        0/0
+7x10    98304      44       2166       102       2336        1     1159        0/0
+8x8    96642      39      20946       939      21994        9     1495        0/0
+3x38   524288      72       5111       288       5510        0       20        0/0
+6x14   131072      58       2486       398       2977        1      102        0/0

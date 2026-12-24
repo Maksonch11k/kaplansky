@@ -1,0 +1,41 @@
+paths 55117 nodes 561510
+progress 1000000 1673 0 10 7.30644
+progress 2000000 3537 0 12 17.6543
+progress 3000000 4520 0 12 40.0133
+progress 4000000 5883 0 12 56.8134
+progress 5000000 7729 0 10 69.666
+progress 6000000 9649 0 10 83.904
+progress 7000000 11627 0 8 98.0299
+progress 8000000 12734 0 14 119.579
+alt 186089 good 26711 fail 0
+k 6 L 30 aut 12 tested 8758257 left 0 cpu 134.046 cores 13420 done 1
+1 1 canon 1 pass 1 group 0 shift 0 repeat 0 HLT 0
+2 5 canon 4 pass 4 group 0 shift 0 repeat 0 HLT 0
+3 32 canon 12 pass 11 group 1 shift 0 repeat 0 HLT 0
+4 117 canon 103 pass 103 group 0 shift 0 repeat 0 HLT 0
+5 1211 canon 1055 pass 1054 group 1 shift 0 repeat 0 HLT 0
+6 13442 canon 13339 pass 13048 group 176 shift 112 repeat 0 HLT 3
+7 156551 canon 122632 pass 122418 group 214 shift 0 repeat 0 HLT 0
+8 24576 canon 21417 pass 20055 group 1009 shift 69 repeat 0 HLT 284
+9 144206 canon 78672 pass 13420 group 18298 shift 826 repeat 0 HLT 46128
+10 521398 canon 521398 pass 252510 group 5973 shift 37 repeat 0 HLT 259463
+11 2728845 canon 2728845 pass 27984 group 39075 shift 277 repeat 0 HLT 2660642
+12 386986 canon 386986 pass 250885 group 11692 shift 50 repeat 0 HLT 118925
+13 2775619 canon 2775619 pass 43615 group 89997 shift 256 repeat 0 HLT 2640753
+14 803953 canon 803953 pass 137454 group 54144 shift 11 repeat 0 HLT 608740
+15 798635 canon 798635 pass 58625 group 44287 shift 2 repeat 0 HLT 693867
+16 385490 canon 385490 pass 14364 group 32880 shift 0 repeat 0 HLT 338002
+17 98685 canon 98685 pass 1797 group 10665 shift 6 repeat 0 HLT 86153
+18 12569 canon 12569 pass 1031 group 1668 shift 0 repeat 0 HLT 9821
+19 5282 canon 5282 pass 733 group 513 shift 0 repeat 0 HLT 4016
+20 3065 canon 3065 pass 39 group 345 shift 0 repeat 0 HLT 2681
+21 252 canon 252 pass 9 group 50 shift 0 repeat 0 HLT 193
+22 37 canon 37 pass 32 group 4 shift 0 repeat 0 HLT 0
+23 206 canon 206 pass 0 group 1 shift 0 repeat 0 HLT 205
+24 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+25 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+26 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+27 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+28 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+29 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
+30 0 canon 0 pass 0 group 0 shift 0 repeat 0 HLT 0
