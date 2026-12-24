@@ -112,5 +112,3 @@ python3 -B lab72/check_cosets.py      # независимая проверка 
 | [`tests/`](tests/), `lab*` | Наборы тестов и воспроизводимых замеров |
 | [`static/`](static/), [`offline/`](offline/) | Веб-панель управления и сборщик автономного HTML |
 | `server.cjs`, `jobs.cjs`, `worker.cjs`, `store.cjs` | Сервер-координатор, распределение задач по ядрам CPU и сохранение в SQLite |
-
-Сторонние лицензии: в `native/nauty/` включена часть **nauty 2.9.3** (Apache 2.0, см. [`native/nauty/LICENSE-2.0.txt`](native/nauty/LICENSE-2.0.txt) и [`native/nauty/COPYRIGHT`](native/nauty/COPYRIGHT)).
